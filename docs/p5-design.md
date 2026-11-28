@@ -9,3 +9,17 @@ The first item in issue #6 is a local release gate for the two vetted ARM64 fixt
 - Only an independently executed scan may support allow. Trusted executable, version, report/DB identity, selected subject and platform, nonempty package coverage and freshness must be verified. Age exactly at the maximum is stale. A future scan/DB cannot pass. The gate takes no imported file, scan ID or caller-provided clock.
 - Bad registry returns deny before scanning. Missing evidence, scanner failure or a stale DB returns review_required. Both yield nonzero exit status. A current supported scan within policy returns allow and exit zero. Each response includes the policy hash, subject, decision, reason codes, applicable evidence IDs and applied exception IDs. Denied and review cases never unlock signing.
 - Exercise allow and blocked severity through the CLI against the actual patched and original fixtures. Record observed outcomes for the current DB. Test strict boundaries, exception scoping, imported/invalid evidence and scanner failure separately. Keys, issuance and admission remain separate P5 acceptance gates.
+
+## Run the local gate
+
+From the project checkout with the qualified P4 registry and `make bootstrap` environment, evaluate the patched fixture:
+
+```sh
+.tools/venv/bin/csle policy evaluate image \
+  127.0.0.1:15120/csle-p3/patched@sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed \
+  --policy policy/release-policy.json
+```
+
+The JSON result carries the policy hash, decision time, immutable subject, reason codes and evidence IDs. Exit 0 means allow for this evaluation, 1 covers deny/review or an operational failure, and 2 indicates invalid input. Only the qualified local Alpine fixtures and the pinned scanner profile support an allow. The CLI accepts a caller-selected policy and records its hash. A future issuer must independently authorize the active policy, exceptions and signer identity. Owner and approver fields in a local JSON file are declarations, not authenticated approvals.
+
+The integration command `.tools/venv/bin/python tests/integration/p5_release.py` uses the retained P4/P3 fixtures on port 15120, two real scans, and a reserved unreachable loopback endpoint. Its expected fixture outcomes depend on the vulnerability DB; a future severity change requires inspecting the evidence before changing the oracle.

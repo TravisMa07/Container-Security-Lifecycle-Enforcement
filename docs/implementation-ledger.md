@@ -98,3 +98,7 @@ Clean7b1821ca348e41e55f025134f044ed141d0f604b passed180 tests in existing/fresh 
 P3 merged at a16d4cb. Draft PR #13 implements the [P4 inventory design](p4-design.md) against that base. [Qualification and remaining gates](p4-ledger.md) and the [real run](results/p4-inventory.json) cover one local fixture. P4 remains open in issue #5.
 
 P4 technical acceptance passed at clean 63b78ab. The [fresh Compose result](results/p4-fresh-qualification.json) and [P4 ledger](p4-ledger.md) record build/push, clean OCI pull, ECR/Trivy/Kind/P3 digest association, direct Cosign verification and its wrong-key control. PR #13 awaits owner integration. P5 is next.
+
+## P4 merged and P5 started
+
+PR #13 merged at f81309a and its full local acceptance ran successfully on that merge commit. The first P5 item is the [local release policy gate](p5-design.md) in draft PR #14. [Item qualification](p5-ledger.md) records expected and observed results for fresh real scans, the review boundary and remaining phase gates.

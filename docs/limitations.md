@@ -1,6 +1,6 @@
 # Current limitations
 
-P0 is merged. P1 merged with scan evidence persistence and a JSON CLI. P2 is merged with namespaced Kubernetes history and gaps. P3 adds scoped lifecycle reasoning on merged main; 180 tests and actual selected-package replacement/regression scenarios passed. P4 Floci/ECR is locally qualified on the fixed ARM64 profile. Product signing, compliance export and full-demo evaluation remain pending. The MVP is incomplete.
+P0 is merged. P1 merged with scan evidence persistence and a JSON CLI. P2 is merged with namespaced Kubernetes history and gaps. P3 adds scoped lifecycle reasoning on merged main; 180 tests and actual selected-package replacement/regression scenarios passed. P4 Floci/ECR is merged and verified on the fixed ARM64 profile. P5 local evaluation is qualified on its PR branch. Product signing, compliance export and full-demo evaluation remain pending. The MVP is incomplete.
 
 P1 imports digest-bound reports with explicit unverified provenance. Executed scans are restricted to the exact pinned P0 demo manifest and loopback OCI endpoint until the known malformed-compression advisory boundary is revisited. Multi-platform selection has offline tests; real P1 scanning is qualified only for the single ARM64/v8 manifest. There is no scan approval/clean verdict or automatic cache reuse. Query paths currently materialize stored scan details in memory, suitable for the small local demonstration rather than high-volume inventory.
 
