@@ -91,12 +91,14 @@ def prepare_context(recipe, directory, packages=None):
     return directory
 
 
-def build_arguments(docker, context, no_cache=False):
+def build_arguments(docker, context, no_cache=False, target=TARGET):
     if len(docker) != 3 or docker[:2] != ['docker','--host'] or not docker[2].startswith('unix://'):
         raise ValueError('explicit local Unix Docker endpoint required')
+    if target != TARGET and not re.fullmatch(r'localhost:[1-9][0-9]{3,4}/000000000000/us-east-1/csle-p4/demo:fixed', target):
+        raise ValueError('fixture tag requires the qualified local registry path')
     args = [*docker, 'build', '--network=none', '--platform', 'linux/arm64/v8',
             '--provenance=false', '--sbom=false', '--build-arg', 'SOURCE_DATE_EPOCH=1795046400',
-            '--output', 'type=docker,dest='+str(Path(context).parent/'image.tar')+',rewrite-timestamp=true', '--tag', TARGET]
+            '--output', 'type=docker,dest='+str(Path(context).parent/'image.tar')+',rewrite-timestamp=true', '--tag', target]
     if no_cache:
         args.append('--no-cache')
     return [*args, str(context)]

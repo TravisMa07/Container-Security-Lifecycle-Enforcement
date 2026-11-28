@@ -1,5 +1,7 @@
 """Exercise the retained local Floci profile and an optional new Kind deployment."""
 import argparse
+import base64
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import ipaddress
@@ -8,6 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 
 import boto3
@@ -16,7 +19,11 @@ from botocore.exceptions import ClientError
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from app.collectors.oci import ACCEPT, DIGEST
+from app.collectors.oci import ACCEPT, DIGEST, endpoint_url
+from app.collectors.trivy import parse_image_ref
+from app.collectors.kubernetes import KubeAPI, RESOURCES
+from app.collectors.lifecycle import Collector
+from app.store.assessments import AssessmentStore
 from app.workloads import normalize_object
 from scripts.p0_lab import local_docker
 
@@ -32,8 +39,10 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise ValueError('unexpected redirect from local profile')
 
 
-def pull_layout(directory, digest):
+def pull_layout(directory, digest, registry=REGISTRY, backing_path=BACKING_PATH):
     """Materialize an OCI layout from the fixture, verifying every descriptor."""
+    registry = endpoint_url(registry)
+    parse_image_ref(registry.split("//")[1] + "/" + backing_path + "@" + digest)
     directory.mkdir()
     blobs = directory / 'blobs/sha256'
     blobs.mkdir(parents=True)
@@ -42,7 +51,7 @@ def pull_layout(directory, digest):
     def pull(kind, expected_digest, limit, expected_size=None):
         assert DIGEST.fullmatch(expected_digest)
         request = urllib.request.Request(
-            f'{REGISTRY}/v2/{BACKING_PATH}/{kind}/{expected_digest}', headers={'Accept': ACCEPT})
+            f'{registry}/v2/{backing_path}/{kind}/{expected_digest}', headers={'Accept': ACCEPT})
         with opener.open(request, timeout=30) as response:
             assert response.status == 200
             raw = response.read(limit + 1)
@@ -65,17 +74,18 @@ def pull_layout(directory, digest):
     return descriptors
 
 
-def ecr_checks(digest):
-    client = boto3.client('ecr', endpoint_url=API, region_name='us-east-1',
-                          aws_access_key_id='test', aws_secret_access_key='test',
+def ecr_checks(digest, api=API, repository=REPOSITORY):
+    api = endpoint_url(api)
+    client = boto3.client('ecr', endpoint_url=api, region_name='us-east-1',
+                          aws_access_key_id='test', aws_secret_access_key='test', aws_session_token='test',
                           config=Config(connect_timeout=5, read_timeout=15,
                                         retries={'max_attempts': 0}, proxies={}))
-    ids = client.list_images(repositoryName=REPOSITORY)['imageIds']
+    ids = client.list_images(repositoryName=repository)['imageIds']
     assert any(i.get('imageDigest') == digest for i in ids)
     operations = {'ListImages': 'works'}
     for name in ('start_image_scan', 'describe_image_scan_findings'):
         try:
-            getattr(client, name)(repositoryName=REPOSITORY, imageId={'imageDigest': digest})
+            getattr(client, name)(repositoryName=repository, imageId={'imageDigest': digest})
         except ClientError as exc:
             assert exc.response['Error']['Code'] == 'UnsupportedOperation'
             operations[client.meta.method_to_api_mapping[name]] = 'UnsupportedOperation'
@@ -84,16 +94,99 @@ def ecr_checks(digest):
     return operations
 
 
-def runtime_observations(digest):
+# These arguments are passed as positional parameters to sh inside the project node.
+_INSTALL_HOSTS = """
+set -eu
+test ! -L "$1"
+mkdir -p "$1"
+dst="$1/hosts.toml"
+test ! -L "$dst"
+temp=$(mktemp "$1/.csle-p4.XXXXXX")
+trap 'rm -f "$temp"' EXIT
+printf '%s' "$2" > "$temp"
+if [ -e "$dst" ]; then
+    test -f "$dst"
+    cmp -s "$temp" "$dst"
+else
+    ln "$temp" "$dst"
+fi
+"""
+
+
+def assess_running_finding(db, digest, obs, ns, kubectl, create):
+    """Collect with the namespace observer and verify the live P3 assessment."""
+    rbac = json.loads((ROOT / 'infra/p2-rbac.json').read_text())
+    for item in rbac['items']:
+        item['metadata']['namespace'] = ns
+        for subject in item.get('subjects', []):
+            subject['namespace'] = ns
+        create(item)
+    config = json.loads(subprocess.check_output(
+        [*kubectl, 'config', 'view', '--minify', '--raw', '-o', 'json'], timeout=20))
+    cluster = config['clusters'][0]['cluster']
+    with tempfile.TemporaryDirectory(prefix='p4-observer-') as tmp:
+        ca = Path(tmp) / 'ca.pem'
+        ca.write_bytes(base64.b64decode(cluster['certificate-authority-data'], validate=True))
+        token = Path(tmp) / 'observer.token'
+        token.touch(mode=0o600)
+        token.write_bytes(subprocess.check_output(
+            [*kubectl, '-n', ns, 'create', 'token', 'csle-observer', '--duration=10m'], timeout=20))
+        api = KubeAPI(cluster['server'], ca, token, ns)
+        collector = Collector(api, db, CLUSTER, ns, watch_seconds=2)
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            worker = executor.submit(collector.run)
+            try:
+                deadline = time.monotonic() + 30
+                with AssessmentStore(db) as store:
+                    while not all(store.inventory.checkpoint(CLUSTER, ns, kind) for kind in RESOURCES):
+                        if worker.done():
+                            raise RuntimeError(f'collector stopped before initial snapshot: {worker.result()}')
+                        if time.monotonic() >= deadline:
+                            raise RuntimeError('timed out waiting for complete collector snapshot')
+                        time.sleep(0.2)
+                    scans = [s for s in store.inventory.store.list_scans()
+                             if s['provenance'] == 'executed_local_trivy' and s['image']['manifest_digest'] == digest]
+                    scan, = scans
+                    finding = scan['findings'][0]
+                    assessment = store.assess(finding['finding_id'], CLUSTER, [ns])
+                    state = assessment['state']
+                    assert state['exposure'] == 'running' and state['remediation'] == 'open', state
+                    matches = [row for row in store.inventory.observations(CLUSTER, ns)
+                               if row['uid'] == obs.uid and row['resolved_digest'] == digest
+                               and row['observation_id'] in assessment['links']['running']]
+                    assert matches, 'missing collector observation linking the assessed finding to the pulled Pod'
+            finally:
+                collector.stop.set()
+            summary = worker.result()
+            assert summary['errors'] == 0, summary
+    return {'assessment_id': assessment['assessment_id'], 'finding_id': finding['finding_id'],
+            'collector_observation_id': matches[0]['observation_id'], 'state': state,
+            'scan_id': scan['scan_id'], 'collector': summary}
+
+
+def runtime_observations(digest, registry_container='floci-aws-csle-p0-cis-ecr-registry',
+                         backing_path=BACKING_PATH, db=None):
     """Deploy the verified backing-store digest in an isolated, new namespace."""
     docker = local_docker()
     address = subprocess.check_output(
         [*docker, 'inspect', '--format', '{{(index .NetworkSettings.Networks "csle-p0-cis").IPAddress}}',
-         'floci-aws-csle-p0-cis-ecr-registry'], text=True).strip()
+         registry_container], text=True).strip()
     host = str(ipaddress.IPv4Address(address)) + ':5000'
-    reference = host + '/' + BACKING_PATH + '@' + digest
+    reference = host + '/' + backing_path + '@' + digest
+    parse_image_ref(reference)
+    content = f'server = "http://{host}"\n[host."http://{host}"]\n  capabilities = ["pull", "resolve"]\n'
+    subprocess.run([*docker, 'exec', 'csle-p0-cis-control-plane', 'sh', '-c', _INSTALL_HOSTS, 'p4',
+                    '/etc/containerd/certs.d/' + host, content], check=True, timeout=15)
     config = ROOT / '.local/p0/source-clone/.local/p0/kubeconfig'
+    if not config.exists():
+        config = ROOT / '.local/p0/kubeconfig'
     kubectl = ['kubectl', '--kubeconfig', str(config), '--context', CLUSTER]
+    expected = subprocess.check_output(
+        [*docker, 'port', 'csle-p0-cis-control-plane', '6443/tcp'], text=True, timeout=15).strip()
+    actual = subprocess.check_output([*kubectl, 'config', 'view', '--minify',
+                                      '-o', 'jsonpath={.clusters[0].cluster.server}'], text=True, timeout=15)
+    if not expected.startswith('127.0.0.1:') or actual != 'https://' + expected:
+        raise ValueError('project kubeconfig must address the qualified local Kind node')
     ns = 'csle-p4-' + datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S%f')
 
     def create(obj):
@@ -130,10 +223,13 @@ def runtime_observations(digest):
     pulled = [e for e in events if e['reason'] == 'Pulled' and
               e.get('message', '').startswith(f'Successfully pulled image "{reference}"')]
     assert pulled, 'missing successful kubelet pull for the exact backing reference and Pod UID'
-    return [{'observation_id': obs.observation_id, 'namespace': ns, 'deployment_uid': deployment['metadata']['uid'],
+    result = {'observation_id': obs.observation_id, 'namespace': ns, 'deployment_uid': deployment['metadata']['uid'],
              'pulled_reference': reference, 'pull_event_uid': pulled[0]['metadata']['uid'],
              'pod_uid': obs.uid, 'phase': obs.phase, 'runtime_image_id': obs.runtime_image_id,
-             'resource_version': obs.resource_version, 'observed_at': observed_at}]
+             'resource_version': obs.resource_version, 'observed_at': observed_at}
+    if db is not None:
+        result.update(assess_running_finding(db, digest, obs, ns, kubectl, create))
+    return [result]
 
 
 def main():
