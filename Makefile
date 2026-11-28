@@ -41,3 +41,7 @@ p0-adversarial:
 
 p0-expired:
 	.tools/venv/bin/python scripts/p0_admission.py --expired
+
+.PHONY: p4-qualify
+p4-qualify:
+	.tools/venv/bin/python tests/integration/p4_fresh.py $(P4_PRIVILEGE_FLAG)

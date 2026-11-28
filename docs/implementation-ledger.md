@@ -92,3 +92,9 @@ Owner requested PR#11 merge and P3 implementation. PR#11 was readied/merged ate6
 ## P3 local qualification ready for review
 
 Clean7b1821ca348e41e55f025134f044ed141d0f604b passed180 tests in existing/fresh pinned Python environments and real selected-package replacement/remaining-reference/regression acceptance. [P3 evidence](results/p3-qualification.json) and [ledger](p3-ledger.md) preserve exact source/build/DB identity, earlier passes, review-discovered package coverage bugs and parent-expanded-scope history correction with renewed review. No feature is inferred from mocks alone; fixed-version/platform/namespace limits are explicit. P3 stays draft/unmerged in PR#12; P4 is next after accepted integration. No future phase implementation or merge is implied.
+
+## P3 merged and first P4 inventory item
+
+P3 merged at a16d4cb. Draft PR #13 implements the [P4 inventory design](p4-design.md) against that base. [Qualification and remaining gates](p4-ledger.md) and the [real run](results/p4-inventory.json) cover one local fixture. P4 remains open in issue #5.
+
+P4 technical acceptance passed at clean 63b78ab. The [fresh Compose result](results/p4-fresh-qualification.json) and [P4 ledger](p4-ledger.md) record build/push, clean OCI pull, ECR/Trivy/Kind/P3 digest association, direct Cosign verification and its wrong-key control. PR #13 awaits owner integration. P5 is next.

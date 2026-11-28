@@ -1,6 +1,6 @@
 # Current limitations
 
-P0 is merged. P1 merged with scan evidence persistence and a JSON CLI. P2 is merged with namespaced Kubernetes history and gaps. P3 adds scoped lifecycle reasoning on its implementation branch;180 tests and actual selected-package replacement/regression scenarios passed. Product Floci inventory, signing/policy, compliance export and the full demo remain pending P4–P7. The MVP is incomplete.
+P0 is merged. P1 merged with scan evidence persistence and a JSON CLI. P2 is merged with namespaced Kubernetes history and gaps. P3 adds scoped lifecycle reasoning on merged main; 180 tests and actual selected-package replacement/regression scenarios passed. P4 Floci/ECR is locally qualified on the fixed ARM64 profile. Product signing, compliance export and full-demo evaluation remain pending. The MVP is incomplete.
 
 P1 imports digest-bound reports with explicit unverified provenance. Executed scans are restricted to the exact pinned P0 demo manifest and loopback OCI endpoint until the known malformed-compression advisory boundary is revisited. Multi-platform selection has offline tests; real P1 scanning is qualified only for the single ARM64/v8 manifest. There is no scan approval/clean verdict or automatic cache reuse. Query paths currently materialize stored scan details in memory, suitable for the small local demonstration rather than high-volume inventory.
 
@@ -8,7 +8,7 @@ A single-assessment path demonstrated Floci OCI bytes/ECR metadata → Trivy →
 
 Only ARM64 macOS provisioning was exercised. Linux/AMD64, offline setup, production TLS and AWS security fidelity remain unqualified. Known dependency/advisory applicability was reviewed for the fixed-fixture local profile; no blanket vulnerability-free or arbitrary-image assurance is claimed. No performance/baseline improvement claims exist.
 
-Project license is owner-selected Apache-2.0. Selected NIST/PCI/CIS source review is recorded; no implemented compliance mappings or exports ship yet. All containers/resources and evidence remain retained; the older project lab containers are stopped and the source-aligned1.35.10 qualification profile is running; older profiles are stopped. No resources were deleted. Cleanup is not implemented or implicitly authorized.
+Project license is owner-selected Apache-2.0. Selected NIST/PCI/CIS source review is recorded; no implemented compliance mappings or exports ship yet. All containers/resources and evidence remain retained; the source-aligned 1.35.10 lab and retained P4 Compose resources were used for qualification. No resources were deleted. Cleanup is not implemented or implicitly authorized.
 
 P2 qualification is one explicit namespace on the retained Kind1.35.10 profile. Restart/relist records conservative per-kind gaps; an entirely unseen workload cannot be reconstructed. Complete snapshot receipts preserve observed absence without inventing deletion events; migration3 does not backfill earlier missing history. Read-only token access was actually checked, including403 mutation/secret/other-namespace controls and an actual410/relist. Current membership is a timestamped projection, not a live/freshness or remediation verdict. Raw resource hashes describe canonical decoded objects with typed endpoint metadata. All project namespaces/evidence are retained; no cleanup is implied.
 

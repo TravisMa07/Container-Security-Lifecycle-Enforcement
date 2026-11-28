@@ -1,0 +1,149 @@
+{
+  "api_operations": {
+    "DescribeImageScanFindings": "UnsupportedOperation",
+    "ListImages": "works",
+    "StartImageScan": "UnsupportedOperation"
+  },
+  "attachment": {
+    "cosign_sha256": "sha256:9f9b8cd557cf2e5b3df3373a00baa005a86b02391e3e06dd0ce37b3a1533d3a4",
+    "predicate": {
+      "image_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "purpose": "p4-registry-transport-evidence",
+      "receipt_id": "sha256:fad703d5893a758f0477f760d6c7e68a84377022915b6672fb2aad9229f300aa",
+      "report_hash": "sha256:01a2a11b1a708c62238d2bc9204ab16cc54ae780694eef531feb9aa515f868f5",
+      "scan_id": "sha256:fe0804c926a82d72ea20c3c52e8703ca9624ada84a485d58700304e4bf13feb9",
+      "scanner_db_hash": "sha256:d5be36ec1b3d183a6a7148468c2ddc0e5becd61031da21478e391366b8aee960"
+    },
+    "predicate_type": "https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/attestations/p4-inventory/v1",
+    "subject": [
+      {
+        "digest": {
+          "sha256": "06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed"
+        },
+        "name": "127.0.0.1:50876/000000000000/us-east-1/csle-p4/demo"
+      }
+    ],
+    "transport": "direct_floci_backing_registry",
+    "verified_again_after_wrong_key": true,
+    "verifier_public_key_hash": "sha256:b258af2d38114758121d231b7d309709d28433b175f3dbb5d2bfc82211edc361",
+    "wrong_key_exit": 1
+  },
+  "db_hash": "sha256:d5be36ec1b3d183a6a7148468c2ddc0e5becd61031da21478e391366b8aee960",
+  "descriptors": [
+    {
+      "digest": "sha256:8295fbe0d7c40b4004c25414f96eaa858700ef7d79f95e0427b1ddefccae3178",
+      "mediaType": "application/vnd.oci.image.config.v1+json",
+      "size": 1303
+    },
+    {
+      "digest": "sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9",
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "size": 4190595
+    },
+    {
+      "annotations": {
+        "buildkit/rewritten-timestamp": "1795046400"
+      },
+      "digest": "sha256:c5508b13cd357530b42c07b374c58ea4b2ae3fba80eeb424c898ab538c4a4b56",
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "size": 2653433
+    },
+    {
+      "annotations": {
+        "buildkit/rewritten-timestamp": "1795046400"
+      },
+      "digest": "sha256:cf4cae142be05f703b9612d747f91d87313b28c65f8c3480ab17e272fbe36822",
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "size": 2785103
+    }
+  ],
+  "dirty_working_tree": false,
+  "docker_driver": "[[\"driver-type\",\"io.containerd.snapshotter.v1\"]]",
+  "feasibility_policy": {
+    "result": "pass",
+    "scope": "P0 feasibility policy only"
+  },
+  "finding_count": 1,
+  "kind_observations": [
+    {
+      "assessment_id": "sha256:48698bb8e3b1a223fcc21f147a04e4355dabb2c8bd28f7e958cbc7e929beb6d4",
+      "collector": {
+        "cluster_id": "kind-csle-p0-cis",
+        "error_reasons": [],
+        "errors": 0,
+        "namespace": "csle-p4-20261128030223312470",
+        "status": "stopped"
+      },
+      "collector_observation_id": "sha256:7fadf741b7301c1e90bb2e2e4e1afaac5af9178dc822976f7b1edc72cd79ff34",
+      "deployment_uid": "8af63d47-27ee-4e28-990f-401d57ca88e2",
+      "finding_id": "sha256:62708669e8d51161dc4aad3acf2c9ea8da8e557dfff655497a9ab950aa680663",
+      "namespace": "csle-p4-20261128030223312470",
+      "observation_id": "sha256:7fadf741b7301c1e90bb2e2e4e1afaac5af9178dc822976f7b1edc72cd79ff34",
+      "observed_at": "2026-11-28T03:02:24.415972Z",
+      "phase": "Running",
+      "pod_uid": "d3cdaf5c-921a-469d-9f28-b5ecdbfbd3bb",
+      "pull_event_uid": "a3192ac0-b608-46d9-9885-220d691e2f6b",
+      "pulled_reference": "172.26.0.10:5000/000000000000/us-east-1/csle-p4/demo@sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "resource_version": "141976",
+      "runtime_image_id": "172.26.0.10:5000/000000000000/us-east-1/csle-p4/demo@sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "scan_id": "sha256:fe0804c926a82d72ea20c3c52e8703ca9624ada84a485d58700304e4bf13feb9",
+      "state": {
+        "assessment_at": "2026-11-28T03:02:24.832193Z",
+        "confidence": "bounded",
+        "coverage_gap_ids": [],
+        "evidence_ids": [
+          "sha256:01a2a11b1a708c62238d2bc9204ab16cc54ae780694eef531feb9aa515f868f5",
+          "sha256:0f8fcfd4830caff956c5056d6f2e9ef91f404ae55b1d7c79208459982b5993a1",
+          "sha256:3ab6401cdeafef6a280d751ba3ac474a773f1a9c2eb4f3c3144dd51f6db89b44",
+          "sha256:4d897e276e836ca35a47361acd163fa7eebdade458ae6fae6f08e76b8eb5d778",
+          "sha256:6c12d26847972c8be9ba4c6b26a772b10b6b7e68fec1eaeeb8647d2bfa6d7a40",
+          "sha256:6e1f8fc5d9616d8f689f4d4e1cf3c311e5bf0b1623ac53674e7969ded99ebdf1",
+          "sha256:7fadf741b7301c1e90bb2e2e4e1afaac5af9178dc822976f7b1edc72cd79ff34",
+          "sha256:aa53ac051070d769228429b236437a9e2567fb561845e7e49ccafe221e53bd09",
+          "sha256:b4556f86af08fcf206f3c9cd93dba0754fb40bbb8c29f92457620c0cfc6bb3b1",
+          "sha256:b617277aef8210799d8cb4d959e592f0704931e0a826285d709b9bc8d888a90d",
+          "sha256:f70cbb855b3ba26d542ddc1e84a38ec106268ab9bf809b812999b4703ceb7388",
+          "sha256:fe0804c926a82d72ea20c3c52e8703ca9624ada84a485d58700304e4bf13feb9"
+        ],
+        "exposure": "running",
+        "finding_id": "sha256:62708669e8d51161dc4aad3acf2c9ea8da8e557dfff655497a9ab950aa680663",
+        "inventory_scope": "cluster/kind-csle-p0-cis/namespaces/csle-p4-20261128030223312470",
+        "reason_codes": [
+          "DESIRED_REFERENCE_PRESENT",
+          "HISTORICAL_OBSERVATION_PRESENT",
+          "REMAINING_REFERENCES",
+          "RUNNING_REFERENCE_PRESENT"
+        ],
+        "recommendation": "remediate_remaining_references",
+        "remediation": "open",
+        "schema_version": "1",
+        "validity": "under_investigation"
+      }
+    }
+  ],
+  "manifest_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+  "profile": {
+    "api_operations": {
+      "CreateRepository": "works",
+      "DescribeRepositories": "works",
+      "ListImages_empty_repository": "works"
+    },
+    "api_url": "http://127.0.0.1:50875",
+    "backing_path": "000000000000/us-east-1/csle-p4/demo",
+    "floci_image": "floci/floci@sha256:a0fbf944d7f338cc0856f1ef83831ea749ff2be71956eb7a7fce08fc21458e19",
+    "initial_image_count": 0,
+    "network": "csle-p0-cis",
+    "profile": "csle-p4-5b84edd007",
+    "registry_container": "floci-aws-csle-p4-5b84edd007-ecr-registry",
+    "registry_image": "registry@sha256:82f6ff4a7f982960c8aa51617fea3aabc485df6e55cce80d22deb1de36f1bc3c",
+    "registry_ip": "172.26.0.10",
+    "registry_url": "http://127.0.0.1:50876",
+    "repository": "csle-p4/demo",
+    "repository_uri": "localhost:50875/000000000000/us-east-1/csle-p4/demo",
+    "storage": "private_per_run_bind_mount"
+  },
+  "receipt_id": "sha256:fad703d5893a758f0477f760d6c7e68a84377022915b6672fb2aad9229f300aa",
+  "revision": "63b78ab2c6d81efc7e1d29496b55b8d1aaaf7c80",
+  "scan_document_hash": "sha256:01a2a11b1a708c62238d2bc9204ab16cc54ae780694eef531feb9aa515f868f5",
+  "scan_id": "sha256:fe0804c926a82d72ea20c3c52e8703ca9624ada84a485d58700304e4bf13feb9"
+}
