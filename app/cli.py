@@ -28,6 +28,13 @@ def arguments():
     commands = parser.add_subparsers(dest='command', required=True, parser_class=Parser)
     database = commands.add_parser('db', help='initialize/validate migrations')
     database.add_subparsers(dest='operation', required=True, parser_class=Parser).add_parser('init')
+    policy = commands.add_parser('policy', help='evaluate a versioned release policy')
+    policy_ops = policy.add_subparsers(dest='operation', required=True, parser_class=Parser)
+    evaluation = policy_ops.add_parser('evaluate')
+    targets = evaluation.add_subparsers(dest='target', required=True, parser_class=Parser)
+    image_gate = targets.add_parser('image', help='execute a fresh scan for a digest-qualified image')
+    image_gate.add_argument('reference')
+    image_gate.add_argument('--policy', type=Path, required=True)
     scan = commands.add_parser('scan', help='import untrusted reports or execute pinned Trivy')
     scans = scan.add_subparsers(dest='operation', required=True, parser_class=Parser)
     imported = scans.add_parser('import', help='import a report; does not establish executed provenance')
@@ -101,7 +108,13 @@ def read_bounded(path, limit):
 def main(argv=None):
     try:
         args = arguments().parse_args(argv)
-        if args.command == 'doctor':
+        exit_code = 0
+        if args.command == 'policy':
+            from app.release_gate import evaluate_image
+            result = evaluate_image(args.reference, args.policy, args.db)
+            if result['decision'] != 'allow':
+                exit_code = 1
+        elif args.command == 'doctor':
             binary, version, digest = verified_scanner()
             result = {'scanner': 'trivy', 'version': version, 'executable_hash': digest,
                       'path': str(binary), 'integration_qualified': False}
@@ -169,7 +182,7 @@ def main(argv=None):
                 if result is None:
                     raise ValueError('record not found')
         print(json.dumps(result, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False))
-        return 0
+        return exit_code
     except (ArgumentsError, ValueError, ValidationError, RecursionError) as error:
         # Never echo raw scanner payloads or supplied secret-bearing fields in validation errors.
         message = 'record validation failed' if isinstance(error, ValidationError) else str(error)

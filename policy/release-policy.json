@@ -1,0 +1,11 @@
+{
+  "schema_version": "1",
+  "policy_id": "csle-local-release",
+  "policy_version": "1",
+  "allowed_registries": ["127.0.0.1:15120"],
+  "scanner_version": "0.76.2",
+  "scan_max_age_seconds": 86400,
+  "db_max_age_seconds": 86400,
+  "blocked_severities": ["HIGH", "CRITICAL"],
+  "exceptions": []
+}
