@@ -48,8 +48,18 @@ def _bounded_transport(api_url):
         except (HTTPError, URLError, OSError) as error:
             raise RuntimeError('local Floci ECR request failed') from error
         # Validate the bounded JSON before the SDK deserializes modeled fields.
-        if not isinstance(load_document(raw, API_LIMIT), dict):
+        document = load_document(raw, API_LIMIT)
+        if not isinstance(document, dict):
             raise ValueError('invalid ECR response document')
+        for key in ('repositories', 'imageDetails', 'imageIds'):
+            if key in document:
+                rows = document[key]
+                if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+                    raise ValueError('invalid ECR response rows')
+                if any('imageTags' in row and not isinstance(row['imageTags'], list) for row in rows):
+                    raise ValueError('invalid ECR tag list')
+        if 'nextToken' in document and document['nextToken'] is not None and not isinstance(document['nextToken'], str):
+            raise ValueError('invalid ECR pagination token')
         body = HTTPResponse(body=BytesIO(raw), preload_content=False)
         return AWSResponse(request.url, status, headers, body)
     return send
@@ -72,7 +82,7 @@ def _client(api_url):
 
 def _single(response, key):
     rows = response.get(key)
-    if response.get('nextToken') or not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+    if response.get('nextToken') is not None or not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
         raise ValueError('expected one complete ECR ' + key + ' response')
     return rows[0]
 
@@ -128,7 +138,7 @@ def sync_image(api_url, registry_url, repository, digest, platform):
             local_names = {urlsplit(api_url).netloc, f'localhost:{port}', f'127.0.0.1:{port}'}
             uris = {name + '/' + backing_path for name in local_names}
             if (repo.get('registryId') != ACCOUNT or repo.get('repositoryName') != repository
-                    or repo.get('repositoryArn') != arn or repo.get('repositoryUri') not in uris):
+                    or repo.get('repositoryArn') != arn or not isinstance(repo.get('repositoryUri'), str) or repo['repositoryUri'] not in uris):
                 raise ValueError('ECR repository identity mismatch')
             detail = _single(client.describe_images(registryId=ACCOUNT, repositoryName=repository,
                                                     imageIds=[{'imageDigest': digest}]), 'imageDetails')
@@ -142,6 +152,8 @@ def sync_image(api_url, registry_url, repository, digest, platform):
             tags = _listed_tags(client, repository, digest)
             if detail_tags and sorted(detail_tags) != tags:
                 raise ValueError('ECR image tag observations conflict')
+    except (TypeError, OverflowError, AttributeError) as error:
+        raise ValueError('invalid ECR response fields') from error
     except (BotoCoreError, ClientError) as error:
         raise RuntimeError('local Floci ECR request failed') from error
     resolution = resolve(reference, registry_url, platform)

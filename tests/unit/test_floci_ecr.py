@@ -138,6 +138,8 @@ class TransportTests(unittest.TestCase):
                 with patch.dict(os.environ, env), ecr.closing(ecr._client(endpoint)) as client:
                     for body, status, success in [(b'{"repositories":[]}', 200, True),
                                                   (b'{"repositories":[],"repositories":[]}', 200, False),
+                                                  (b'{"repositories":""}', 200, False),
+                                                  (b'{"repositories":[1]}', 200, False),
                                                   (b' ' * (ecr.API_LIMIT + 1), 200, False),
                                                   (b'{}', 307, False)]:
                         server.body, server.status = body, status
@@ -149,7 +151,7 @@ class TransportTests(unittest.TestCase):
             finally:
                 server.shutdown()
                 thread.join()
-        self.assertEqual(len(requests), 4)
+        self.assertEqual(len(requests), 6)
         for path, signature, token in requests:
             self.assertEqual((path, token), ('/', 'test'))
             self.assertIn('Credential=test/', signature)
