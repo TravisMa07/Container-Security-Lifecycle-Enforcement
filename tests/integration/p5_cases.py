@@ -41,6 +41,8 @@ def prepare_case(lab, case, baseline, key, wrong_key):
         candidate['scanner_db_updated_at'] = old
     elif case == 'missing-scan':
         del candidate['scan_timestamp']
+    elif case == 'missing-db':
+        del candidate['scanner_db_updated_at']
     elif case == 'malformed-scan':
         candidate['scan_result_hash'] = 'invalid'
     elif case == 'stale-policy':

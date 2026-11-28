@@ -189,7 +189,11 @@ def main():
                         {'allowed_registries':[authority]})
     predicate = issue(host,lab.policy_path,lab.db,lab.trust_path,key)
     assert verify(host,lab.policy_path,lab.trust_path) == predicate
-    lab.policy_for(node,trust,predicate)
+    rendered = subprocess.check_output([sys.executable, '-m', 'app', 'admission', 'render', host,
+        '--node-image', node, '--namespace', lab.name, '--policy', lab.policy_path, '--trust', lab.trust_path],
+        cwd=ROOT, timeout=120)
+    for manifest in json.loads(rendered)['items']:
+        lab.kube('apply', '-f', '-', obj=manifest)
     pod = lab.pod(node)
     def hardened_case(case, change, reason):
         obj = deepcopy(pod)
@@ -228,8 +232,8 @@ def main():
         ('modified-content',['P5 reject: signature','no matching attestations']),
         ('modified-signature',['P5 reject: signature','no matching attestations']),
         ('stale-policy',['P5 reject: approval']),('stale-scan',['P5 reject: scan freshness']),
-        ('stale-db',['P5 reject: DB freshness']),('missing-scan',['P5 reject: approval','scan_timestamp']),
-        ('malformed-scan',['P5 reject: approval'])]:
+        ('stale-db',['P5 reject: DB freshness']),('missing-scan',['P5 reject: scan freshness']),
+        ('missing-db',['P5 reject: DB freshness']),('malformed-scan',['P5 reject: approval'])]:
         badhost,badnode=prepare_case(lab,case,predicate,key,lab.run/'other.key')
         try:
             verify(badhost,lab.policy_path,lab.trust_path)

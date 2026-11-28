@@ -83,16 +83,16 @@ def render(namespace, node_reference, public_pem, policy: ReleasePolicy, trust, 
 
     def fresh(field, seconds):
         stamp = f'timestamp({payload}.{field})'
-        return f'{stamp} <= time.now() && time.now() - {stamp} < duration("{seconds}s")'
+        return f'{json.dumps(field)} in {payload} && {stamp} <= time.now() && time.now() - {stamp} < duration("{seconds}s")'
 
     conditions = {
         'image reference': 'image == ' + json.dumps(node_reference),
         'signature': crypto,
-        'approval': crypto + ' && ' + exact,
-        'issue time': crypto + ' && ' + fresh('issued_at', lifetime),
         'expiry': crypto + f' && time.now() < timestamp({payload}.expires_at)',
+        'issue time': crypto + ' && ' + fresh('issued_at', lifetime),
         'scan freshness': crypto + ' && ' + fresh('scan_timestamp', policy.scan_max_age_seconds),
         'DB freshness': crypto + ' && ' + fresh('scanner_db_updated_at', policy.db_max_age_seconds),
+        'approval': crypto + ' && ' + exact,
     }
     verify = {
         'apiVersion': 'policies.kyverno.io/v1', 'kind': 'ImageValidatingPolicy',
