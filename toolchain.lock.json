@@ -35,6 +35,17 @@
         "source": "https://get.helm.sh/helm-v3.22.1-darwin-arm64.tar.gz.sha256sum",
         "license": "Apache-2.0"
       }
+    },
+    "linux-x86_64": {
+      "trivy": {
+        "version": "v0.76.2",
+        "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-64bit.tar.gz",
+        "sha256": "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf",
+        "executable_sha256": "sha256:6a972c69606c7b3ea4c6bdcc6fc9332ea9ad38381624310c1e85cc77345909f3",
+        "member": "trivy",
+        "source": "https://api.github.com/repos/aquasecurity/trivy/releases/tags/v0.76.2",
+        "license": "Apache-2.0"
+      }
     }
   },
   "kyverno_chart": {
