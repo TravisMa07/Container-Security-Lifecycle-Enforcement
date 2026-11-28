@@ -45,4 +45,4 @@ P1 local verification:96 offline tests and an actual pinned Trivy/OCI/persistenc
 
 The [P4 collector](p4-design.md) reads the fixed emulator account and region, verifies an immutable OCI identity and stores a timestamped receipt. The receipt and executed Trivy scan keep separate provenance.
 
-The [local release evaluator](p5-design.md) loads a strict versioned policy, executes a new pinned scan and evaluates exact exceptions against the observed finding IDs. Issuance and admission remain separate trust boundaries.
+The [local release evaluator](p5-design.md) loads a strict versioned policy, executes a new pinned scan and evaluates exact exceptions against the observed finding IDs. The issuer runs that evaluation with its independently authorized policy, signs one immutable assessment and verifies the registry attachment. The policy administrator renders namespace-scoped Kyverno signature/time checks and native Pod hardening. [Trust and recovery procedures](p5-runbook.md) cover key custody, revocation and admission outages.

@@ -102,3 +102,5 @@ P4 technical acceptance passed at clean 63b78ab. The [fresh Compose result](resu
 ## P4 merged and P5 started
 
 PR #13 merged at f81309a and its full local acceptance ran successfully on that merge commit. The first P5 item is the [local release policy gate](p5-design.md) in draft PR #14. [Item qualification](p5-ledger.md) records expected and observed results for fresh real scans, the review boundary and remaining phase gates.
+
+P5 signed issuance, independent registry verification, hosted release gating, and actual Kind admission were qualified on PR #14. See the [closure record](results/p5-admission-qualification.json) for the clean source, fixed artifact and 29 real scenarios, including protected namespace outages and expiry. Technical acceptance is complete on the branch. P6 remains the next roadmap item.
