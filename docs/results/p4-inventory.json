@@ -8,24 +8,24 @@
   "finding_count": 11,
   "kind_observations": [
     {
-      "deployment_uid": "ec4cdc60-e2e6-408c-9563-4d95a99177cf",
-      "namespace": "csle-p4-20261128025442581535",
-      "observation_id": "sha256:05d04a8dda7e5d3d4a4a52ceb5d8ac2c772e425017532643037e2c9b98e07fb7",
-      "observed_at": "2026-11-28T02:54:44.282999Z",
+      "deployment_uid": "8389f093-6548-4e73-845b-2b59bdb60325",
+      "namespace": "csle-p4-20261128025532233886",
+      "observation_id": "sha256:fa71512ea84ff15d94622619bea46427f6925ad26fad4d9b8cec7d2f99d5eef2",
+      "observed_at": "2026-11-28T02:55:33.386253Z",
       "phase": "Running",
-      "pod_uid": "09309899-df03-439a-b1bd-ff45c02e51fb",
-      "pull_event_uid": "a382fb1b-482e-4549-9dc2-293b07d04c49",
+      "pod_uid": "e401b7dd-1a24-4618-9d1f-b1250f1dbf8d",
+      "pull_event_uid": "98fffb21-11f7-4f72-be0a-beac45ba8bdd",
       "pulled_reference": "172.26.0.4:5000/000000000000/us-east-1/csle-p0/demo@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
-      "resource_version": "140368",
+      "resource_version": "140557",
       "runtime_image_id": "172.26.0.2:4566/000000000000/us-east-1/csle-p0/demo@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29"
     }
   ],
-  "local_directory": ".local/p4/acceptance-h3chy94q",
+  "local_directory": ".local/p4/acceptance-vume781s",
   "manifest_digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
-  "receipt_id": "sha256:8115ea74ca5da73ea1deefb1d4bca390d94f496d5834fc379263cc953c573446",
-  "revision": "5b6161a3ffee3f284030f0f9ac1c4e52df6fad53",
-  "scan_document_hash": "sha256:d174270381018a1794125745f9f6ccb6ce1c56136b213a84630aefe91445eba2",
-  "scan_id": "sha256:2e104b81ea1a0012c6b7dea350499f53c19be43aa70a75ff344ab7944326f7cb",
+  "receipt_id": "sha256:a50b882a5e5a902da5ed1277a92e7f7a455553a86e270132cc10b5a69ada0a7e",
+  "revision": "37be16160c744ed426155cb79cd72b94b7e48cf7",
+  "scan_document_hash": "sha256:3978f7b20e06ea2173f2fde3c0f64ac9dfddfc23f9823a60126a2fc4452e3abf",
+  "scan_id": "sha256:7df3721f1d64ff4178edcc63c534bc68268909a518035f8bddb2af128e02320f",
   "scanner_db_digest": "sha256:d5be36ec1b3d183a6a7148468c2ddc0e5becd61031da21478e391366b8aee960",
   "verified_blobs": [
     {
