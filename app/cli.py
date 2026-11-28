@@ -40,6 +40,14 @@ def arguments():
     image.add_argument('--registry-url', required=True, help='http://loopback-host:port')
     image.add_argument('--platform', default='linux/arm64')
     image.add_argument('--cache-dir', type=Path)
+    registry = commands.add_parser('registry', help='observe digest-bound Floci ECR metadata and OCI identity')
+    registry_ops = registry.add_subparsers(dest='operation', required=True, parser_class=Parser)
+    sync = registry_ops.add_parser('sync', help='verify one local repository and digest')
+    sync.add_argument('--provider', choices=['floci-ecr'], required=True)
+    for name in ('api-url', 'registry-url', 'repository', 'digest'):
+        sync.add_argument('--' + name, required=True)
+    sync.add_argument('--platform', default='linux/arm64')
+    registry_ops.add_parser('list', help='read immutable registry observations')
     listing = commands.add_parser('scans', help='query immutable scan evidence')
     listing_ops = listing.add_subparsers(dest='operation', required=True, parser_class=Parser)
     listing_ops.add_parser('list')
@@ -111,6 +119,17 @@ def main(argv=None):
                 else:
                     result = store.assess(args.finding_id, args.cluster, args.namespace, args.replacement, args.at,
                                           args.inventory_max_age_seconds, args.scan_max_age_seconds, args.db_max_age_seconds)
+        elif args.command == 'registry':
+            from app.store.registry import RegistryStore
+            if args.operation == 'sync':
+                from app.collectors.floci_ecr import sync_image
+                receipt = sync_image(args.api_url, args.registry_url, args.repository,
+                                     args.digest, args.platform)
+                with RegistryStore(args.db) as store:
+                    result = store.save_receipt(receipt)
+            else:
+                with RegistryStore(args.db) as store:
+                    result = store.list_receipts()
         elif args.command == 'inventory':
             from app.store.inventory import InventoryStore
             if args.operation == 'collect':

@@ -56,3 +56,12 @@ DEFAULT_MIGRATIONS += (
           for operation in ('UPDATE', 'DELETE')),
     ),
 )
+
+DEFAULT_MIGRATIONS += (
+    (
+        'CREATE TABLE registry_receipts (receipt_id TEXT PRIMARY KEY, payload TEXT NOT NULL)',
+        *(f"CREATE TRIGGER registry_receipts_no_{operation.lower()} BEFORE {operation} ON registry_receipts "
+          "BEGIN SELECT RAISE(ABORT, 'registry receipts are append-only'); END"
+          for operation in ('UPDATE', 'DELETE')),
+    ),
+)
