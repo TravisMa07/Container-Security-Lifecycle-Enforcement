@@ -23,3 +23,5 @@ jobs:
         run: make test
       - name: Check script syntax
         run: python3 -m compileall -q scripts tests app
+      - name: Scan and evaluate the pinned release fixture
+        run: .tools/venv/bin/python scripts/p5_ci.py

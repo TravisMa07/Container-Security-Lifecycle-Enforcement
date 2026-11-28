@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "applied_exception_ids": [],
+      "decision": "allow",
+      "evaluated_at": "2026-11-28T03:13:54.115250Z",
+      "evidence_ids": [
+        "sha256:08ae676bb52471fe6173b5274e352b22b16336c01d478485042b1572cd6b6536",
+        "sha256:84d3e47cce32f731c68f9a108fd84971e3cd4d02a92578f87ba84a5adeb493b0",
+        "sha256:a67d92459561cfe60b2853efbea90b2012d1b359100ec42d601350955c432c50",
+        "sha256:d5be36ec1b3d183a6a7148468c2ddc0e5becd61031da21478e391366b8aee960"
+      ],
+      "policy_hash": "sha256:705f2343e630f1ccf460ab25c5522972585abffb43f11d23f96eeffa6700a7a8",
+      "policy_id": "csle-local-release",
+      "policy_version": "1",
+      "reason_codes": [
+        "POLICY_SATISFIED"
+      ],
+      "subject": "127.0.0.1:15120/csle-p3/patched@sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed"
+    },
+    {
+      "applied_exception_ids": [],
+      "decision": "deny",
+      "evaluated_at": "2026-11-28T03:13:55.542815Z",
+      "evidence_ids": [
+        "sha256:18b7c20ee567999355a964b28f2aa002f5bbbd705e739d361ec2c551414fa1cb",
+        "sha256:a67d92459561cfe60b2853efbea90b2012d1b359100ec42d601350955c432c50",
+        "sha256:c5c3cfd346e3e750cca65a0a6c678614465bcc10ee0b5db685b21f5298b82d0b",
+        "sha256:d5be36ec1b3d183a6a7148468c2ddc0e5becd61031da21478e391366b8aee960"
+      ],
+      "policy_hash": "sha256:e4f1383d60f2434848de092e857158c8cba952dc3cbed9b8efd7543452e69b73",
+      "policy_id": "csle-local-release",
+      "policy_version": "strict-demo-v1",
+      "reason_codes": [
+        "BLOCKED_SEVERITY"
+      ],
+      "subject": "127.0.0.1:15120/000000000000/us-east-1/csle-p0/demo@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29"
+    },
+    {
+      "applied_exception_ids": [],
+      "decision": "deny",
+      "evaluated_at": "2026-11-28T03:13:55.646146Z",
+      "evidence_ids": [],
+      "policy_hash": "sha256:705f2343e630f1ccf460ab25c5522972585abffb43f11d23f96eeffa6700a7a8",
+      "policy_id": "csle-local-release",
+      "policy_version": "1",
+      "reason_codes": [
+        "REGISTRY_NOT_ALLOWED"
+      ],
+      "subject": "example.org/csle-p3/patched@sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed"
+    },
+    {
+      "applied_exception_ids": [],
+      "decision": "review_required",
+      "evaluated_at": "2026-11-28T03:14:04.003475Z",
+      "evidence_ids": [],
+      "policy_hash": "sha256:74860bd1d2829db0656aff3a6b6d9dc1918a00f3a680590b8b121d31cc73cde4",
+      "policy_id": "csle-local-release",
+      "policy_version": "1",
+      "reason_codes": [
+        "SCAN_UNAVAILABLE"
+      ],
+      "subject": "127.0.0.1:52002/csle-p3/patched@sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed"
+    }
+  ],
+  "dirty": false,
+  "revision": "d90f3d296495e3e55935de7b2f1f6af9042515fc",
+  "scans": [
+    {
+      "database": "sha256:d5be36ec1b3d183a6a7148468c2ddc0e5becd61031da21478e391366b8aee960",
+      "scan_id": "sha256:08ae676bb52471fe6173b5274e352b22b16336c01d478485042b1572cd6b6536",
+      "severity_counts": {
+        "MEDIUM": 1
+      }
+    },
+    {
+      "database": "sha256:d5be36ec1b3d183a6a7148468c2ddc0e5becd61031da21478e391366b8aee960",
+      "scan_id": "sha256:18b7c20ee567999355a964b28f2aa002f5bbbd705e739d361ec2c551414fa1cb",
+      "severity_counts": {
+        "LOW": 4,
+        "MEDIUM": 7
+      }
+    }
+  ]
+}

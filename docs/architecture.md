@@ -1,6 +1,6 @@
 # Architecture
 
-Status: accepted initial direction under the authoritative handoff and delegated engineering decisions; P0–P3 are merged with recorded qualification.
+Status: accepted initial direction under the authoritative handoff and delegated engineering decisions; P0–P4 are merged with recorded qualification.
 
 One Python application/CLI and one watcher worker share SQLite. Collectors normalize Kubernetes observations, Trivy reports and OCI/Floci inventory; append-only observations and raw report hashes support deterministic correlation, lifecycle decisions, policy evaluation and bounded compliance export.
 
@@ -44,3 +44,5 @@ P1 local verification:96 offline tests and an actual pinned Trivy/OCI/persistenc
 [Design](p3-design.md): pure deterministic state evaluation over one coherent frozen SQLite fact set. Append-only versioned assessments preserve scans, scope, observations/snapshot receipts, coverage, trust configuration and exact prior decisions. Validity remains distinct from deployment exposure/remediation. Verification needs a remaining-reference-free fresh scope, actual owner-linked patched runtime and exact fixed-package inventory from trusted executed scans; index/tag/unknown/freshness uncertainty blocks closure. Regression links the earlier scoped verification. No approval/signing service or new infrastructure is added.
 
 The [P4 collector](p4-design.md) reads the fixed emulator account and region, verifies an immutable OCI identity and stores a timestamped receipt. The receipt and executed Trivy scan keep separate provenance.
+
+The [local release evaluator](p5-design.md) loads a strict versioned policy, executes a new pinned scan and evaluates exact exceptions against the observed finding IDs. The issuer runs that evaluation with its independently authorized policy, signs one immutable assessment and verifies the registry attachment. The policy administrator renders namespace-scoped Kyverno signature/time checks and native Pod hardening. [Trust and recovery procedures](p5-runbook.md) cover key custody, revocation and admission outages.

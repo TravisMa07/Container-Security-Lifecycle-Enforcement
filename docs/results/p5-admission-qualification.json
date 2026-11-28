@@ -1,0 +1,253 @@
+{
+  "case_count": 29,
+  "cases": {
+    "malformed-scan": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:25:03.382038+00:00",
+      "observed_result": "denied",
+      "response_sha256": "0654aa0908436948f7616942f3d1321c5cf02adf581d81f89022c06b83ce227f"
+    },
+    "missing-db": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:25:02.243738+00:00",
+      "observed_result": "denied",
+      "response_sha256": "3a003278e03707ecb7f783736417d8d757dfce4cd2c31daa3653fed4c1439e74"
+    },
+    "missing-scan": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:25:01.525119+00:00",
+      "observed_result": "denied",
+      "response_sha256": "1aca71a7683860f9063bc6318001a0673182acc35774a4427a4fc2aa7ccd6db3"
+    },
+    "missing-scan-issuance": {
+      "reason": "a fresh authorized passing evaluation is required",
+      "result": "issuance refused"
+    },
+    "modified-content": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:54.535335+00:00",
+      "observed_result": "denied",
+      "response_sha256": "6b76aa0ec57353ae1c1efbee771d2733bd51287202bf48ea22989e6c4c9a6a68"
+    },
+    "modified-signature": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:56.348070+00:00",
+      "observed_result": "denied",
+      "response_sha256": "c5a69186ac0f6cdb6baed07060cf0f38a6ba89dde9cb03ab587c3099f6f2df13"
+    },
+    "old-db-issuance": {
+      "reason": "a fresh authorized passing evaluation is required",
+      "result": "issuance refused"
+    },
+    "privileged-signed": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:47.376945+00:00",
+      "observed_result": "denied",
+      "response_sha256": "91775d718e2da22f964576ca3682f746178bd21f15d16a3ea0dad31442abfa25"
+    },
+    "registry-unavailable": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:25:04.573701+00:00",
+      "observed_result": "denied",
+      "response_sha256": "a5eec1eafca2b33a26622d3db64210ce739b6f830d7a79fabe9bcab9a251bde2"
+    },
+    "renewed-before-expiry": {
+      "exit_code": 0,
+      "observed_at": "2026-11-28T03:25:08.083018+00:00",
+      "observed_result": "admitted",
+      "response_sha256": "cb7fe294d5d4c6a6016b39aa9f1024e34c8ed67100c299c6a8a0b523a1acc1ae"
+    },
+    "revoked": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:25:05.457552+00:00",
+      "observed_result": "denied",
+      "response_sha256": "0654aa0908436948f7616942f3d1321c5cf02adf581d81f89022c06b83ce227f"
+    },
+    "running-after-revocation": {
+      "runtime": "172.26.0.10:5000/000000000000/us-east-1/csle-p4/demo@sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "uid": "fa1b0d05-1219-4283-9c7c-45a0352857b8"
+    },
+    "same-approval-expired": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:25:47.530113+00:00",
+      "observed_result": "denied",
+      "response_sha256": "a7846435abc00185792b6ed69101dea2071ac34d1bd0f859e22f3ac47e3a5e74"
+    },
+    "signed-escalation": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:47.562042+00:00",
+      "observed_result": "denied",
+      "response_sha256": "92cc53d54cd2083ee7c3a6dad10c2a7fdb3a123c4ee9eeee9801722aa07e6794"
+    },
+    "signed-host-network": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:47.422824+00:00",
+      "observed_result": "denied",
+      "response_sha256": "6984dcc6d6521573b0e0aeafb799157a379338b3e76d56ba703a317d1f07cafd"
+    },
+    "signed-host-path": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:47.468978+00:00",
+      "observed_result": "denied",
+      "response_sha256": "42f021659a6846f6ef82b302e5c971b82676e19be43f83244707eba592326a23"
+    },
+    "signed-init-capabilities": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:47.609257+00:00",
+      "observed_result": "denied",
+      "response_sha256": "ade0074145247d0f87d75ac591f284ee9d0dfe6e2ea8e57f0ff693fd8b95c19b"
+    },
+    "signed-root-uid": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:47.515237+00:00",
+      "observed_result": "denied",
+      "response_sha256": "193c28ae56e4b4783de1eb34551f2236032219f6a19dba5835f83d474e078818"
+    },
+    "stale-db": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:25:00.186642+00:00",
+      "observed_result": "denied",
+      "response_sha256": "5271d265a7332ba0ef51db2975e45f0b83f8ff5faa9cc3d2a6594522890928d9"
+    },
+    "stale-policy": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:58.228357+00:00",
+      "observed_result": "denied",
+      "response_sha256": "0654aa0908436948f7616942f3d1321c5cf02adf581d81f89022c06b83ce227f"
+    },
+    "stale-scan": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:59.440136+00:00",
+      "observed_result": "denied",
+      "response_sha256": "1aca71a7683860f9063bc6318001a0673182acc35774a4427a4fc2aa7ccd6db3"
+    },
+    "unsigned": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:50.439021+00:00",
+      "observed_result": "denied",
+      "response_sha256": "6fc928d10a0fa22b14de174daca0066af1d38a3c011669ecb7f0397efe452f53"
+    },
+    "valid-dry-run": {
+      "exit_code": 0,
+      "observed_at": "2026-11-28T03:24:47.684923+00:00",
+      "observed_result": "admitted",
+      "response_sha256": "cb7fe294d5d4c6a6016b39aa9f1024e34c8ed67100c299c6a8a0b523a1acc1ae"
+    },
+    "valid-runtime": {
+      "runtime": "172.26.0.10:5000/000000000000/us-east-1/csle-p4/demo@sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "uid": "fa1b0d05-1219-4283-9c7c-45a0352857b8"
+    },
+    "verifier-route-healthy": {
+      "exit_code": 0,
+      "observed_at": "2026-11-28T03:24:49.217560+00:00",
+      "observed_result": "admitted",
+      "response_sha256": "cb7fe294d5d4c6a6016b39aa9f1024e34c8ed67100c299c6a8a0b523a1acc1ae"
+    },
+    "verifier-route-restored": {
+      "exit_code": 0,
+      "observed_at": "2026-11-28T03:24:49.472562+00:00",
+      "observed_result": "admitted",
+      "response_sha256": "cb7fe294d5d4c6a6016b39aa9f1024e34c8ed67100c299c6a8a0b523a1acc1ae"
+    },
+    "verifier-route-unavailable": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:49.345497+00:00",
+      "observed_result": "denied",
+      "response_sha256": "a2fc428ce84151648a2e78d78a8b17b8f852aba16249ca9f412bd7f1f368bc4e"
+    },
+    "wrong-key": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:51.569217+00:00",
+      "observed_result": "denied",
+      "response_sha256": "3c905308be72f824f4d1703418a7c04229d9064f78f7f47386e4a2aa2ef4b69e"
+    },
+    "wrong-subject": {
+      "exit_code": 1,
+      "observed_at": "2026-11-28T03:24:53.222872+00:00",
+      "observed_result": "denied",
+      "response_sha256": "32e14e40e3316634a34275bce54fed9c51a7c93059ca87a22bf434708090eb7b"
+    }
+  },
+  "ci": {
+    "runs": [
+      46102414003,
+      46102408668
+    ],
+    "scan_gate": "real linux-x86_64 Trivy; pinned ARM64 manifest; no signing privileges",
+    "source": "be54d47b1ded1c25d5b7e982b5f30476950de6b9"
+  },
+  "command": "make policy-test",
+  "digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+  "dirty_working_tree": false,
+  "environment": {
+    "cosign": "3.1.4",
+    "host": "macOS ARM64 / Docker Desktop",
+    "kind_kubernetes": "1.35.10",
+    "kyverno": "1.20.0",
+    "registry": "local Floci backing registry",
+    "trivy": "0.76.2",
+    "verification_cache_enabled": false
+  },
+  "local_artifacts": [
+    {
+      "path": ".local/p5/csle-p5-64af6c4d13/commands.jsonl",
+      "sha256": "de1fdde00f239ae7341afd6fe5e030cb940cb4dedd6d5fefb657e6584826803f"
+    },
+    {
+      "path": ".local/p5/csle-p5-64af6c4d13/result.json",
+      "sha256": "91c094cf6bcd21b12b7b01d4116255eed1e8fe5a58fd9cbf3bafca7f32466562"
+    },
+    {
+      "path": ".local/p5/closure/full-tests.log",
+      "sha256": "8a39c85add76dd7a81b56a1b64c20b3565ad4a9ba93ca402a6353ca664927e27"
+    },
+    {
+      "path": ".local/p5/closure/fresh-tests.log",
+      "sha256": "83956bfa90195c2033ac45c6cc9f7ae977befcf9d2d3eac56329e430fcc2aa85"
+    },
+    {
+      "path": ".local/p5/closure/working.err",
+      "sha256": "77af9646e16b6c3ccd8bfe48eb65cb8c2227ce19d2039789e467e3a77875f729"
+    },
+    {
+      "path": ".local/p5/closure/real-a.err",
+      "sha256": "bb1b1902eca29c51f8fb6e4b9b77ffc99aff9f88fbb428fda01b495be243b927"
+    }
+  ],
+  "namespace": "csle-p5-64af6c4d13",
+  "offline_tests": {
+    "contract": 17,
+    "environments": 2,
+    "unit": 215
+  },
+  "policy_hash": "sha256:705f2343e630f1ccf460ab25c5522972585abffb43f11d23f96eeffa6700a7a8",
+  "predicate": {
+    "assessment_id": "3654bb93-64d2-4211-a179-fe6fbe6a9eba",
+    "decision": "allow",
+    "evidence_ids": [
+      "sha256:735516d13534fab72efcb1fc5ae70a5ce055c55acb902720b13aae4c0d8ff1bd",
+      "sha256:a67d92459561cfe60b2853efbea90b2012d1b359100ec42d601350955c432c50",
+      "sha256:d5be36ec1b3d183a6a7148468c2ddc0e5becd61031da21478e391366b8aee960",
+      "sha256:e6817bbf026d0ef338053c6731434ce2d67523a9d5d752303a323406bde63b3a"
+    ],
+    "expires_at": "2026-11-28T03:34:45.950941Z",
+    "issued_at": "2026-11-28T03:24:45.950941Z",
+    "policy_hash": "sha256:705f2343e630f1ccf460ab25c5522972585abffb43f11d23f96eeffa6700a7a8",
+    "policy_id": "csle-local-release",
+    "policy_version": "1",
+    "predicate_type": "https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/attestations/security-assessment/v1",
+    "reason_codes": [
+      "POLICY_SATISFIED"
+    ],
+    "scan_result_hash": "sha256:e6817bbf026d0ef338053c6731434ce2d67523a9d5d752303a323406bde63b3a",
+    "scan_timestamp": "2026-11-28T03:24:45.265743Z",
+    "scanner_db_updated_at": "2026-11-28T01:04:49.651015Z",
+    "scanner_version": "0.76.2",
+    "schema_version": "1",
+    "signer_identity": "sha256:43069b5e238b0a0df7aecc76711c23de1d8740ad9586f8a831730d4320fca219",
+    "subject_image_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+    "timestamp": "2026-11-28T03:24:45.950941Z"
+  },
+  "renewed_assessment": "65871c13-b463-47f1-8197-752fe37a6bec",
+  "revision": "3546ad1e47e4c153d023c6332ec78f1117cc82d0"
+}
