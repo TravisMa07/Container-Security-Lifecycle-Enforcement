@@ -25,3 +25,9 @@ csle registry list
 ```
 
 The integration command creates a private clean OCI layout and SQLite database under .local/p4. With --kind it creates and retains a small Deployment in a new project namespace. The node uses the backing registry on its Docker-network IP and port 5000 via the [P3 profile setup](p3-runbook.md). The test checks the successful kubelet pull event for the exact requested reference and Pod UID, plus a running container with the verified manifest digest. Containerd may report a different previously cached repository alias for identical bytes. Both references are preserved.
+
+## Fresh-profile closure expectations
+
+Start a uniquely named Compose project on the existing qualified Kind network. Pin both service images from the lock. Inspect that both published ports bind only to IPv4 loopback. Reject collisions before provisioning. Create a new repository, rebuild the vetted P3 fixture without layer cache and push its bytes. Require matching published tag, ECR detail, independently pulled manifest/config/layers, executed Trivy scan, and new Kind Deployment with a successful digest-qualified pull. Evaluate the observed finding/exposure. Record local gate results, including denial if the image fails the feasibility policy.
+
+Exercise direct Cosign attachment using a new local test key, a P4 evidence-only predicate scoped to the actual scan, and immutable subject. Independent verification retrieves from the registry and checks signed subject and predicate. Wrong-key verification must fail. This transport probe cannot issue product approval. Keep the new resources and keys in the isolated local lab. Product policy signing and admission remain P5.
