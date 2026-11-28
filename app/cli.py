@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import sqlite3
+import subprocess
 import sys
 import urllib.error
 
@@ -35,6 +36,19 @@ def arguments():
     image_gate = targets.add_parser('image', help='execute a fresh scan for a digest-qualified image')
     image_gate.add_argument('reference')
     image_gate.add_argument('--policy', type=Path, required=True)
+    attest = commands.add_parser('attest', help='issue or independently verify a local release attestation')
+    attestation_ops = attest.add_subparsers(dest='operation', required=True, parser_class=Parser)
+    issue = attestation_ops.add_parser('issue', help='rescan and sign an approved immutable image')
+    issue.add_argument('--local-dev-key', type=Path, required=True)
+    verify = attestation_ops.add_parser('verify', help='verify an attachment against administrator trust')
+    admission = commands.add_parser('admission', help='prepare protected namespace configuration')
+    rendering = admission.add_subparsers(dest='operation', required=True, parser_class=Parser).add_parser('render')
+    rendering.add_argument('--namespace', required=True)
+    rendering.add_argument('--node-image', required=True, help='same repository and digest as seen by the node')
+    for action in (issue, verify, rendering):
+        action.add_argument('reference', help='local registry/repository@sha256:manifest')
+        action.add_argument('--policy', type=Path, required=True)
+        action.add_argument('--trust', type=Path, required=True, help='operator-controlled local trust profile')
     scan = commands.add_parser('scan', help='import untrusted reports or execute pinned Trivy')
     scans = scan.add_subparsers(dest='operation', required=True, parser_class=Parser)
     imported = scans.add_parser('import', help='import a report; does not establish executed provenance')
@@ -114,6 +128,24 @@ def main(argv=None):
             result = evaluate_image(args.reference, args.policy, args.db)
             if result['decision'] != 'allow':
                 exit_code = 1
+        elif args.command == 'attest':
+            from app.attestation import issue, verify
+            if args.operation == 'issue':
+                result = issue(args.reference, args.policy, args.db, args.trust, args.local_dev_key)
+            else:
+                result = verify(args.reference, args.policy, args.trust)
+        elif args.command == 'admission':
+            from app.admission import render
+            from app.attestation import verify
+            from app.collectors.trivy import load_document, parse_image_ref
+            from app.release_policy import load_policy
+            if parse_image_ref(args.reference)[1:] != parse_image_ref(args.node_image)[1:]:
+                raise ValueError('node image must retain verified repository and manifest digest')
+            predicate = verify(args.reference, args.policy, args.trust)
+            trust = load_document(read_bounded(args.trust, 65536), 65536)
+            pem = read_bounded(Path(trust['public_key']), 16384).decode('ascii')
+            manifests = render(args.namespace, args.node_image, pem, load_policy(args.policy), trust, predicate)
+            result = {'apiVersion': 'v1', 'kind': 'List', 'items': manifests}
         elif args.command == 'doctor':
             binary, version, digest = verified_scanner()
             result = {'scanner': 'trivy', 'version': version, 'executable_hash': digest,
@@ -188,7 +220,7 @@ def main(argv=None):
         message = 'record validation failed' if isinstance(error, ValidationError) else str(error)
         print(json.dumps({'error': {'code': 'INVALID_INPUT', 'message': message}}, sort_keys=True), file=sys.stderr)
         return 2
-    except (OSError, sqlite3.Error, RuntimeError, urllib.error.URLError) as error:
+    except (OSError, sqlite3.Error, RuntimeError, subprocess.SubprocessError, urllib.error.URLError) as error:
         message = str(error) if isinstance(error, ScannerError) else 'storage or external execution failed; inspect local prerequisites'
         print(json.dumps({'error': {'code': 'OPERATION_FAILED', 'message': message}}, sort_keys=True), file=sys.stderr)
         return 1

@@ -45,3 +45,13 @@ p0-expired:
 .PHONY: p4-qualify
 p4-qualify:
 	.tools/venv/bin/python tests/integration/p4_fresh.py $(P4_PRIVILEGE_FLAG)
+
+.PHONY: demo-keys sign-demo policy-test
+demo-keys:
+	.tools/venv/bin/python scripts/p5_demo_keys.py
+
+sign-demo:
+	.tools/venv/bin/python scripts/p5_demo_keys.py --sign-demo
+
+policy-test:
+	.tools/venv/bin/python tests/integration/p5_admission.py
