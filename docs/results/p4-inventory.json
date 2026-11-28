@@ -1,0 +1,42 @@
+{
+  "api_operations": {
+    "DescribeImageScanFindings": "UnsupportedOperation",
+    "ListImages": "works",
+    "StartImageScan": "UnsupportedOperation"
+  },
+  "dirty_working_tree": false,
+  "finding_count": 11,
+  "kind_observations": [
+    {
+      "deployment_uid": "ec4cdc60-e2e6-408c-9563-4d95a99177cf",
+      "namespace": "csle-p4-20261128025442581535",
+      "observation_id": "sha256:05d04a8dda7e5d3d4a4a52ceb5d8ac2c772e425017532643037e2c9b98e07fb7",
+      "observed_at": "2026-11-28T02:54:44.282999Z",
+      "phase": "Running",
+      "pod_uid": "09309899-df03-439a-b1bd-ff45c02e51fb",
+      "pull_event_uid": "a382fb1b-482e-4549-9dc2-293b07d04c49",
+      "pulled_reference": "172.26.0.4:5000/000000000000/us-east-1/csle-p0/demo@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+      "resource_version": "140368",
+      "runtime_image_id": "172.26.0.2:4566/000000000000/us-east-1/csle-p0/demo@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29"
+    }
+  ],
+  "local_directory": ".local/p4/acceptance-h3chy94q",
+  "manifest_digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+  "receipt_id": "sha256:8115ea74ca5da73ea1deefb1d4bca390d94f496d5834fc379263cc953c573446",
+  "revision": "5b6161a3ffee3f284030f0f9ac1c4e52df6fad53",
+  "scan_document_hash": "sha256:d174270381018a1794125745f9f6ccb6ce1c56136b213a84630aefe91445eba2",
+  "scan_id": "sha256:2e104b81ea1a0012c6b7dea350499f53c19be43aa70a75ff344ab7944326f7cb",
+  "scanner_db_digest": "sha256:d5be36ec1b3d183a6a7148468c2ddc0e5becd61031da21478e391366b8aee960",
+  "verified_blobs": [
+    {
+      "digest": "sha256:abbc135a7d3909a5eb6a56aac4c769cf15be025e3c9e226b8660f2b2b378158b",
+      "mediaType": "application/vnd.oci.image.config.v1+json",
+      "size": 627
+    },
+    {
+      "digest": "sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9",
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "size": 4190595
+    }
+  ]
+}
