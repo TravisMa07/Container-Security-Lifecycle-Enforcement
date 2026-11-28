@@ -31,3 +31,19 @@ The integration command creates a private clean OCI layout and SQLite database u
 Start a uniquely named Compose project on the existing qualified Kind network. Pin both service images from the lock. Inspect that both published ports bind only to IPv4 loopback. Reject collisions before provisioning. Create a new repository, rebuild the vetted P3 fixture without layer cache and push its bytes. Require matching published tag, ECR detail, independently pulled manifest/config/layers, executed Trivy scan, and new Kind Deployment with a successful digest-qualified pull. Evaluate the observed finding/exposure. Record local gate results, including denial if the image fails the feasibility policy.
 
 Exercise direct Cosign attachment using a new local test key, a P4 evidence-only predicate scoped to the actual scan, and immutable subject. Independent verification retrieves from the registry and checks signed subject and predicate. Wrong-key verification must fail. This transport probe cannot issue product approval. Keep the new resources and keys in the isolated local lab. Product policy signing and admission remain P5.
+
+## Reproduce the full gate
+
+On the supported macOS ARM64 Docker Desktop host, run `make bootstrap` and provision the Kubernetes 1.35.10 cis profile following the [P0 runbook](p0-runbook.md). For a new checkout set `CSLE_P0_PROFILE=csle-p0-cis`, `CSLE_P0_API_PORT=14586` and `CSLE_P0_REGISTRY_PORT=15120` for P0 provisioning. The fresh test accepts its dedicated kubeconfig at .local/p0/kubeconfig or the retained source-clone path. Keep the context kind-csle-p0-cis. Docker Compose must be installed on the same local Unix Docker endpoint.
+
+```sh
+make p4-qualify P4_PRIVILEGE_FLAG=--allow-privileged-local
+```
+
+The flag grants the test Floci access to the local Docker socket. Each run selects two unused loopback ports, creates a unique Compose project and private registry data directory, and retains its small Kind Deployment, per-address node registry configuration and evidence. The command prints the private run directory. Its result.json contains the receipt, scan, assessment and signer identifiers. It uses the locked base and two checksum-verified APKs, rebuilding with the package-install network disabled. Initial dependency downloads may require network access. Published registry traffic uses lab-only HTTP. The signer uses disposable local keys and the P4 inventory predicate. P5 owns issuance of a deployment authorization.
+
+## Provider interfaces
+
+The implemented Floci form of `RegistryInventoryProvider` is the collector function `sync_image(api_url, registry_url, repository, digest, platform)`. A successful call returns an observation time, provider/account/repository, observed tag aliases and a verified OCI resolution. A failed lookup or digest mismatch produces an error before persistence. The plain OCI resolver `resolve(image_ref, endpoint, platform)` can verify manifest, config and platform independently of ECR. Its result has no ECR metadata.
+
+A future optional `InspectorFindingProvider` would accept an explicitly selected account, region, repository and immutable digest and return provider-attributed findings, collection time and evidence identifiers, with coverage/error status. It must preserve its source independently of the Trivy execution record. Any future fixture implementation must identify its output as `synthetic_contract_test`. This phase implements only the Floci inventory and plain OCI paths.

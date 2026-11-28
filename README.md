@@ -2,7 +2,7 @@
 
 CSLE is a planned local-first container vulnerability lifecycle and deployment enforcement tool. It will correlate immutable image identities with Kubernetes workload history, verify scoped remediation and regression, and export bounded technical evidence.
 
-**Current status: P0 merged; P1 is merged with scan ingestion/SQLite CLI; P2 lifecycle collection is merged. P3 scoped correlation/remediation is merged; P4 Floci/ECR inventory is in progress; P5–P7 remain planned; the MVP is incomplete.** [HANDOFF.md](HANDOFF.md) is the authoritative specification. Signed security attestations, functional Floci/ECR integration, and PCI DSS 4.0.1 evidence mappings are mandatory MVP gates.
+**Current status: P0 merged; P1 is merged with scan ingestion/SQLite CLI; P2 lifecycle collection is merged. P3 scoped correlation/remediation is merged; P4 Floci/ECR integration passed local ARM64 acceptance on its PR branch; P5–P7 remain planned; the MVP is incomplete.** [HANDOFF.md](HANDOFF.md) is the authoritative specification. Signed security attestations, functional Floci/ECR integration, and PCI DSS 4.0.1 evidence mappings are mandatory MVP gates.
 
 The implementation stays small: one Python CLI/application, one watcher process, SQLite, and external Kind, Trivy, Kyverno, Cosign and Floci services. No distributed pipeline, large UI or real AWS account is required.
 
@@ -24,4 +24,4 @@ Development host observed: macOS 26.5.1 ARM64, Docker Desktop 4.92.0 / Engine 29
 
 Licensed under [Apache-2.0](LICENSE), selected by the owner during P0. External tools, datasets and images retain their own licenses and usage terms.
 
-The [P4 inventory design and commands](docs/p4-design.md) cover the first Floci/ECR implementation item.
+Reproduce the Floci registry build, scan, workload correlation and direct Cosign attachment with the [P4 commands](docs/p4-design.md). The [qualification ledger](docs/p4-ledger.md) records the supported environment and test results.
