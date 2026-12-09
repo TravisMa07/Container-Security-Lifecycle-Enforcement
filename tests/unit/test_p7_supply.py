@@ -25,3 +25,13 @@ class SupplyMetricsTest(unittest.TestCase):
             score(rows)
         with self.assertRaises(ValueError):
             score(dict(sample(), expired='connection failure'))
+
+    def test_profile_requires_the_selected_project_network(self):
+        from scripts.p4_compose import validate_service
+        network = 'csle-p7-0123456789ab'
+        info = {'Image': 'locked', 'State': {'Running': True},
+                'NetworkSettings': {'Ports': {'5000/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '15120'}]},
+                                    'Networks': {network: {'IPAddress': '172.30.0.2'}}}}
+        self.assertEqual(validate_service(info, 'locked', 5000, 15120, network=network), '172.30.0.2')
+        with self.assertRaises(ValueError):
+            validate_service(info, 'locked', 5000, 15120)
