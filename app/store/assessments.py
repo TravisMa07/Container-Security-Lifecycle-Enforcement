@@ -17,6 +17,35 @@ def _hash(value):
     return sha256_bytes(canonical_json(value).encode())
 
 
+def _read(connection, assessment_id):
+    from app.engine.lifecycle import evaluate, ENGINE_VERSION
+    row = connection.execute('SELECT payload FROM lifecycle_assessments WHERE assessment_id=?', (assessment_id,)).fetchone()
+    if row is None:
+        return None
+    try:
+        payload = json.loads(row['payload'])
+        if payload['engine_version'] != ENGINE_VERSION:
+            raise ValueError('assessment requires its recorded engine version')
+        if _hash(payload) != assessment_id or payload['result'] != evaluate(payload['facts']):
+            raise ValueError('assessment integrity/replay check failed')
+        return payload
+    except (KeyError, TypeError, json.JSONDecodeError) as error:
+        raise ValueError('assessment integrity check failed') from error
+
+
+def _public(assessment_id, payload):
+    return dict(payload['result'], assessment_id=assessment_id,
+                finding_id=payload['facts']['finding']['finding_id'],
+                image_digest=payload['facts']['finding']['image_digest'],
+                scope=payload['facts']['scope'], facts_hash=_hash(payload['facts']),
+                engine_version=payload['engine_version'])
+
+
+def read_assessment(connection, assessment_id):
+    payload = _read(connection, assessment_id)
+    return _public(assessment_id, payload) if payload else None
+
+
 class AssessmentStore:
     def __init__(self, path):
         self.inventory = InventoryStore(path)
@@ -29,31 +58,8 @@ class AssessmentStore:
     def __exit__(self, *args):
         self.inventory.__exit__(*args)
 
-    def _read(self, assessment_id):
-        from app.engine.lifecycle import evaluate, ENGINE_VERSION
-        row = self.connection.execute('SELECT payload FROM lifecycle_assessments WHERE assessment_id=?', (assessment_id,)).fetchone()
-        if row is None:
-            return None
-        try:
-            payload = json.loads(row['payload'])
-            if payload['engine_version'] != ENGINE_VERSION:
-                raise ValueError('assessment requires its recorded engine version')
-            if _hash(payload) != assessment_id or payload['result'] != evaluate(payload['facts']):
-                raise ValueError('assessment integrity/replay check failed')
-            return payload
-        except (KeyError, TypeError, json.JSONDecodeError) as error:
-            raise ValueError('assessment integrity check failed') from error
-
-    def _public(self, assessment_id, payload):
-        return dict(payload['result'], assessment_id=assessment_id,
-                    finding_id=payload['facts']['finding']['finding_id'],
-                    image_digest=payload['facts']['finding']['image_digest'],
-                    scope=payload['facts']['scope'], facts_hash=_hash(payload['facts']),
-                    engine_version=payload['engine_version'])
-
     def get_assessment(self, assessment_id):
-        payload = self._read(assessment_id)
-        return self._public(assessment_id, payload) if payload else None
+        return read_assessment(self.connection, assessment_id)
 
     def list_assessments(self, image_digest=None):
         if image_digest is not None:
@@ -127,9 +133,9 @@ class AssessmentStore:
         self.connection.execute('BEGIN IMMEDIATE')
         try:
             self.connection.execute('INSERT OR IGNORE INTO lifecycle_assessments(assessment_id,payload) VALUES(?,?)', (assessment_id, canonical_json(payload)))
-            self._read(assessment_id)
+            _read(self.connection, assessment_id)
             self.connection.execute('COMMIT')
         except BaseException:
             self.connection.execute('ROLLBACK')
             raise
-        return self._public(assessment_id, payload)
+        return _public(assessment_id, payload)

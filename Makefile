@@ -55,3 +55,7 @@ sign-demo:
 
 policy-test:
 	.tools/venv/bin/python tests/integration/p5_admission.py
+
+.PHONY: controls
+controls:
+	.tools/venv/bin/python scripts/p6_controls.py

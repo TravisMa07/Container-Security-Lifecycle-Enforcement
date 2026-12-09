@@ -10,13 +10,13 @@ All phases collectively define MVP. No phase is complete merely because code or 
 | [P2](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/3) | Watch/list/reconcile all specified kinds; depends on P1 | S1/S2/S5/S11: deleted Job history, scale-zero reference, reconnect/410/restart, gaps and duplicates; UID reuse and owners | Merged; [evidence](results/p2-qualification.json), [ledger](p2-ledger.md), [merged PR#11](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/11) |
 | [P3](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/4) | Pure correlation/remediation; depends on P1/P2 | S3/S4/S12/S13: multi-namespace remaining refs, patched replacement, regression, mutable tags, unresolved runtime IDs, partial inventory and stale evidence | Merged; [evidence](results/p3-qualification.json), [ledger](p3-ledger.md), [merged PR#12](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/12) |
 | [P4](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/5) | Mandatory Floci ECR adapter; early feasibility in P0, full slice after P1/P2 | S9: create/list/describe repo and images; push/clean pull; actual Trivy scan; same manifest/platform digest in registry/scan/Kind; explicit emulator provenance | Merged and verified at f81309a; [evidence](results/p4-fresh-qualification.json) |
-| [P5](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/6) | Mandatory signed policy attestations and admission; early feasibility in P0, full slice after P1/P4 | S6/S7/S8/S14: real allow plus unsigned/wrong-digest/modified/unauthorized/expired/stale-policy/revoked denial; privilege denial; unavailable scanner/old DB fails closed | Locally qualified; [signed admission evidence](results/p5-admission-qualification.json) |
-| [P6](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/7) | Mandatory versioned technical mappings/export; source review in P0, depends on evidence contracts | S10: 4–6 applicable CIS checks, ≥4 NIST mappings, 2–3 verified PCI 4.0.1 mappings; reproducible hashes, scope, manual/unknown/stale results and JSON + readable export | Planned, mandatory |
+| [P5](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/6) | Mandatory signed policy attestations and admission; early feasibility in P0, full slice after P1/P4 | S6/S7/S8/S14: real allow plus unsigned/wrong-digest/modified/unauthorized/expired/stale-policy/revoked denial; privilege denial; unavailable scanner/old DB fails closed | Merged at aee6cd2; [signed admission evidence](results/p5-admission-qualification.json) |
+| [P6](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/7) | Mandatory versioned technical mappings/export; source review in P0, depends on evidence contracts | S10: 4–6 applicable CIS checks, ≥4 NIST mappings, 2–3 verified PCI 4.0.1 mappings; reproducible hashes, scope, manual/unknown/stale results and JSON + readable export | Under review in PR #15; [S10 ledger](p6-ledger.md) |
 | [P7](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/8) | Demo, recovery, evaluation and polish; depends on all prior gates | S1–S14 with negative controls, reproducible fresh-clone run, baseline comparison/raw timings, resource measurements, CI, safe cleanup and supported-host qualification | Planned |
 
 ## Current bounded work
 
-P3 merged in PR #12 at `a16d4cb`. P4 passed its fresh Compose/build/push/clean-pull, scan, Kind lifecycle and direct attachment gates in [PR #13](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/13). P4 merged at f81309a. P5 signing and admission passed the technical acceptance gates on PR #14. P6 compliance evidence mapping is next after integration.
+P3 merged in PR #12 at `a16d4cb`. P4 passed its fresh Compose/build/push/clean-pull, scan, Kind lifecycle and direct attachment gates in [PR #13](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/13). P4 merged at f81309a. P5 signing and admission passed the technical acceptance gates on PR #14. P5 merged at aee6cd2. P6 technical evidence reporting is under review in PR #15.
 
 ## Test matrix
 
@@ -37,10 +37,10 @@ Full scenarios, fields and definition of done remain in HANDOFF.md; this plan do
 | P3 | [#4](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/4) | `phase/p3-lifecycle` | [Merged #12](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/12) |
 | P4 | [#5](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/5) | `phase/p4-floci-ecr` | [Merged #13](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/13) |
 | P5 | [#6](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/6) | `phase/p5-attestation-policy` | [PR #14](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/14) |
-| P6 | [#7](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/7) | `phase/p6-compliance-evidence` | Not created; open per implementation item when work starts |
+| P6 | [#7](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/7) | `phase/p6-compliance-evidence` | [PR #15](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/15) |
 | P7 | [#8](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/8) | `phase/p7-evaluation` | Not created; open per implementation item when work starts |
 
-P0–P4 are merged. Issues #6 through #8 remain open.
+P0–P5 are merged. Issues #7 and #8 remain open.
 
 ## P0 reproduction checklist (qualification completed)
 
