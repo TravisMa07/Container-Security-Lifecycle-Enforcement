@@ -1,7 +1,7 @@
 """P4 clean Compose/OCI/scan/Kind/attachment acceptance on the local ARM64 lab."""
 import argparse
 import base64
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -30,6 +30,36 @@ def free_ports():
         return [sock.getsockname()[1] for sock in sockets]
 
 
+@contextmanager
+def owned_image_tag(recorder, docker, target, pinned_ids):
+    """Preserve existing tags and remove the verified local fixture tag on exit."""
+    def current():
+        return recorder.run([*docker, 'image', 'ls', '--no-trunc', '--filter',
+                             'reference=' + target, '--format', '{{.ID}}']).decode().strip()
+
+    if current():
+        raise ValueError('local fixture tag already exists')
+    identity = None
+
+    def verify():
+        nonlocal identity
+        observed = current()
+        if observed not in pinned_ids or (identity is not None and observed != identity):
+            raise ValueError('local fixture tag differs from its pinned image')
+        identity = observed
+
+    try:
+        yield verify
+    finally:
+        observed = current()
+        if observed:
+            if observed not in pinned_ids or (identity is not None and observed != identity):
+                raise ValueError('local fixture tag ownership changed; preserving tag')
+            recorder.run([*docker, 'image', 'rm', target])
+            if current():
+                raise ValueError('local fixture tag still present after cleanup')
+
+
 def build_and_push(run, profile, lock):
     recipe = json.loads((fixture.RECIPE_DIR / 'recipe.json').read_bytes())
     context = fixture.prepare_context(recipe, run / 'context')
@@ -44,12 +74,16 @@ def build_and_push(run, profile, lock):
         raise ValueError('unexpected build destination')
     build = fixture.build_arguments(docker, context, no_cache=True, target=target)
     recorder.run(build)
-    recorder.run([*docker, 'load', '--input', run / 'image.tar'])
-    config = run / 'docker-config'
-    config.mkdir(mode=0o700)
-    auth = base64.b64encode(b'AWS:floci').decode()
-    (config / 'config.json').write_text(json.dumps({'auths': {f'localhost:{api_port}': {'auth': auth}}}))
-    recorder.run([*docker, '--config', config, 'push', target])
+    pin = lock['images']['p3_patched']
+    # Classic and containerd Docker image stores expose config or manifest IDs.
+    with owned_image_tag(recorder, docker, target, {pin['config_digest'], pin['linux_arm64_digest']}) as verify:
+        recorder.run([*docker, 'load', '--input', run / 'image.tar'])
+        verify()
+        config = run / 'docker-config'
+        config.mkdir(mode=0o700)
+        auth = base64.b64encode(b'AWS:floci').decode()
+        (config / 'config.json').write_text(json.dumps({'auths': {f'localhost:{api_port}': {'auth': auth}}}))
+        recorder.run([*docker, '--config', config, 'push', target])
     manifest = fixture.fetch(profile['registry_url'] + '/v2/' + profile['backing_path'] +
                              '/manifests/fixed', fixture.MAX_ASSET_BYTES)
     selected = fixture.digest(manifest)
