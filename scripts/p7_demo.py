@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts import p6_controls, p7_lab
+from scripts.p7_verify_demo import diagnostic, verify
 
 
 def load(path):
@@ -53,6 +54,7 @@ def summarize(capture, scale, lifecycle, supply, dossier_result):
     decisions = secured['release_decisions']
     by_case = {name: {'decision': value['decision'], 'observed_at': value['observed_at'],
                       'seconds_including_convergence': value['seconds_including_convergence'],
+                      'diagnostic': diagnostic(name, value['response']),
                       'response_sha256': hashlib.sha256(value['response'].encode()).hexdigest()}
                for name, value in cases.items() if 'decision' in value}
     recovery = life['recovery']
@@ -65,7 +67,8 @@ def summarize(capture, scale, lifecycle, supply, dossier_result):
         'S3': {'stages': life['stages'][:3], 'rollout_metrics_including_S4': life['metrics'],
                'input_digests': life['subjects'], 'scan_ids': life['scans'], 'finding_id': life['finding_id']},
         'S4': {'stage': life['stages'][-1], 'linked': life['metrics']['regression_linked']},
-        'S5': {'timings': recovery['timings'], 'gap_id': recovery['gap_id'],
+        'S5': {'timings': recovery['timings'], 'times': recovery['times'], 'gap_id': recovery['gap_id'],
+               'observed_uid': recovery['observed_uid'], 'retained_uid': recovery['retained_uid'],
                'snapshot_id': recovery['recovered_snapshot_id'], 'unobserved_uid': recovery['missed_uid']},
         'S6': {k: by_case[k] for k in ('unsigned', 'wrong-subject', 'expired')},
         'S7': {'admission_metrics_all_cases': secured['admission'], 'valid': by_case['valid'],
@@ -73,13 +76,16 @@ def summarize(capture, scale, lifecycle, supply, dossier_result):
                'runtime_digest': secured['signed_runtime']['runtime_image_id'].split('@')[-1],
                'signer_identity': secured['signer_identity']},
         'S8': {k: by_case[k] for k in ('privileged', 'hardened-control')},
-        'S9': {k: s9[k] for k in ('digest', 'scan_id', 'receipt_id', 'scan_document_hash', 'db_hash',
-                                   'api_operations', 'elapsed_seconds', 'absent_digest_error')},
+        'S9': dict({k: s9[k] for k in ('digest', 'scan_id', 'receipt_id', 'scan_document_hash', 'db_hash',
+                                       'api_operations', 'elapsed_seconds', 'absent_digest_error')},
+                   runtime_digest=s9['runtime']['runtime_image_id'].split('@')[-1],
+                   config_digest=s9['verified_descriptors'][0]['digest'], pull_event_uid=s9['runtime']['pull_event_uid']),
         'S10': dossier_result,
         'S11': {'imports_and_scan_requests': life['duplicates'],
                 'workload_replay': {k: recovery[k] for k in ('replay_event_id', 'event_count_before', 'event_count_after',
                                                               'observation_count_before', 'observation_count_after')}},
-        'S12': {k: decisions[k] for k in ('fresh', 'severity_counts', 'scan_hash', 'scan_id')},
+        'S12': dict({k: decisions[k] for k in ('fresh', 'severity_counts', 'scan_hash', 'scan_id')},
+                    digest=secured['signed_digest']),
         'S13': {k: life['tag_identity'][k] for k in ('observations', 'approved_digest', 'moved_digest',
                                                      'verification_rejection')},
         'S14': {case: {k: decisions[case][k] for k in ('decision', 'reason_codes', 'evaluated_at', 'evidence_ids')}
@@ -144,13 +150,19 @@ def main():
     report = timed('dossier', lambda: dossier(run))
     artifacts = {'supply': supplied, 'lifecycle': lifecycle, 'capture': capture/'receipt.json', 'scale': scale/'receipt.json'}
     for name, path in artifacts.items():
-        if load(path)['revision'] != revision:
+        component = load(path)
+        if component['revision'] != revision:
             raise ValueError('component revision differs: ' + name)
+        if name in ('supply', 'lifecycle') and component['run_id'] != rid:
+            raise ValueError('component run identity differs: ' + name)
+        if name in ('capture', 'scale', 'lifecycle') and component['cluster'] != lab['context']:
+            raise ValueError('component cluster identity differs: ' + name)
     result = {'revision': revision, 'run_id': rid, 'input_digests': {k: images[k]['linux_arm64_digest']
               for k in ('demo', 'p3_patched', 'ci_release')}, 'timings_by_suite': timings,
               'artifact_sha256': {name: digest(path) for name, path in artifacts.items()},
               'scenarios': summarize(capture, scale, lifecycle, supplied, report)}
     (run/'artifacts.json').write_text(json.dumps({k: str(v) for k, v in artifacts.items()}, indent=2) + '\n')
+    verify(result)
     (run/'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print(run/'summary.json')
 
