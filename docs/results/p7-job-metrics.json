@@ -1,0 +1,82 @@
+{
+  "canonical_receipt_sha256": "de5da74695eec099654dee0d4868a326f5e12d08c77af703bfc3dc99703d057b",
+  "groups": {
+    "ephemeral": {
+      "periodic_capture_proportion": 0.0,
+      "periodic_captured": 0,
+      "periodic_captured_uids": [],
+      "periodic_missed_uids": [
+        "0ff2e97b-5766-4d6d-8a40-57f3ce945754",
+        "5bd6765b-befa-483d-8d4f-0729b64a9d98",
+        "dbcfe5f7-7198-4ea0-94f5-1b7e88109e24"
+      ],
+      "support": 3,
+      "watch_capture_proportion": 1.0,
+      "watch_captured": 3,
+      "watch_captured_uids": [
+        "0ff2e97b-5766-4d6d-8a40-57f3ce945754",
+        "5bd6765b-befa-483d-8d4f-0729b64a9d98",
+        "dbcfe5f7-7198-4ea0-94f5-1b7e88109e24"
+      ],
+      "watch_missed_uids": []
+    },
+    "retained": {
+      "periodic_capture_proportion": 1.0,
+      "periodic_captured": 1,
+      "periodic_captured_uids": [
+        "b938f3f2-bd24-43c0-aed5-18ba8bee2662"
+      ],
+      "periodic_missed_uids": [],
+      "support": 1,
+      "watch_capture_proportion": 1.0,
+      "watch_captured": 1,
+      "watch_captured_uids": [
+        "b938f3f2-bd24-43c0-aed5-18ba8bee2662"
+      ],
+      "watch_missed_uids": []
+    }
+  },
+  "jobs": [
+    {
+      "name": "ttl-1",
+      "periodic_delay_seconds": null,
+      "periodic_first_observed_at": null,
+      "role": "ephemeral",
+      "uid": "0ff2e97b-5766-4d6d-8a40-57f3ce945754",
+      "watch_delay_seconds": 0.725644,
+      "watch_first_observed_at": "2026-12-09T05:32:23.725644+00:00"
+    },
+    {
+      "name": "ttl-3",
+      "periodic_delay_seconds": null,
+      "periodic_first_observed_at": null,
+      "role": "ephemeral",
+      "uid": "5bd6765b-befa-483d-8d4f-0729b64a9d98",
+      "watch_delay_seconds": 0.824148,
+      "watch_first_observed_at": "2026-12-09T05:32:23.824148+00:00"
+    },
+    {
+      "name": "retained",
+      "periodic_delay_seconds": 0.683966,
+      "periodic_first_observed_at": "2026-12-09T05:32:23.683966+00:00",
+      "role": "retained",
+      "uid": "b938f3f2-bd24-43c0-aed5-18ba8bee2662",
+      "watch_delay_seconds": 0.677856,
+      "watch_first_observed_at": "2026-12-09T05:32:23.677856+00:00"
+    },
+    {
+      "name": "ttl-2",
+      "periodic_delay_seconds": null,
+      "periodic_first_observed_at": null,
+      "role": "ephemeral",
+      "uid": "dbcfe5f7-7198-4ea0-94f5-1b7e88109e24",
+      "watch_delay_seconds": 0.773046,
+      "watch_first_observed_at": "2026-12-09T05:32:23.773046+00:00"
+    }
+  ],
+  "namespace": "csle-p7-a73eced1ac61",
+  "periodic_snapshot_count": 2,
+  "schema_version": "1",
+  "timing_limit": "Delays subtract the API creation timestamp from each client's acquisition time; clock differences and creation timestamp precision affect individual values. One deliberately timed interval measures this run only.",
+  "watch_event_count": 22
+}

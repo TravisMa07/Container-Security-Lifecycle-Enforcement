@@ -1,0 +1,26 @@
+# P7 evaluation ledger
+
+The owner authorized the P6 merge and continuation into P7. [PR #15](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/15) merged as 1bff974c317f85a21e493dc194eeade4adec04e5. On that exact main revision, `make test` passed 235 unit and 26 contract tests, `make check` passed, and `make controls` reproduced both published exports byte-for-byte. The native P3 database replay passed the verified, regressed and unrelated-scope cases. [P6 issue #7](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/7) is closed. [Hosted CI on merged main](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/actions/runs/48236359142) also passed.
+
+## Paired Job capture experiment
+
+This first [P7 item](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/8) compares periodic and continuous observation of the same API-assigned Job UIDs in one new namespace. Base revision is the P6 merge above. The expectations author owns the [design](p7-design.md) and contract tests. The scorer author owns measurement code and focused unit tests. The runner author owns the Kind experiment. The integration owner runs the cluster experiment serially and owns the shared contracts, environment, publication and status. The remaining P7 acceptance gates are listed in the design.
+
+The expectation freeze is b94d5c3. A runnable snapshot-only implementation scored the frozen ephemeral cohort as (support 2, periodic 0, watch 0). The independent oracle requires (2, 0, 1) because one missed-by-poll UID occurs in historical watch events. The focused `.tools/venv/bin/python -m unittest discover -s tests/contract -p test_p7_baseline.py -k each_known_uid -v` failed on this difference. The original console log is retained locally at `.local/p7/paired-red.log`.
+
+The completed scorer passed the three independent contract cases and three focused unit tests. In a fresh checkout of 08b0ff558e378d06cdddf6ce914583b499c95ed8 on macOS ARM64, a new CPython 3.12.16 environment installed from requirements-dev.lock with hash verification passed all 238 unit and 29 contract tests. Document integrity and compile checks passed. The capture runner used this checkout with the explicit kubeconfig of the existing project Kind cluster. This verifies starting a new observer against an existing qualified lab. Full infrastructure provisioning from a fresh clone remains a separate P7 gate.
+
+## Observed paired capture on Kind 1.35.10
+
+From that same clean checkout, `.tools/venv/bin/python tests/integration/p7_capture.py --kubeconfig PATH` ran against the retained loopback project cluster on December 9, 2026. The [capture receipt](results/p7-job-capture.json) records the create-response UIDs, snapshots, event IDs and times. The [calculated metrics](results/p7-job-metrics.json) reproduced exactly with the standalone scorer. The receipt file SHA-256 is `da3935f0c5c76c17a632634fdd25d3f2b0383755ea12979cb9af83ef35187430`.
+
+| Controlled cohort | Creation truth | Periodic UID capture | Watch UID capture |
+| --- | ---: | ---: | ---: |
+| Jobs completed and removed by TTL between the two polls | 3 | 0/3 | 3/3 |
+| Completed Job retained through both polls | 1 | 1/1 | 1/1 |
+
+The two complete Job lists started 60.001 seconds apart. The watcher retained 22 Job events. Each ephemeral UID had completion and deletion evidence. After shutdown, reading `InventoryStore.observations` for the recorded namespace and UIDs showed six watch observations per ephemeral Job and four for the control, all linked to the pinned desired image. The Job coverage window had zero recorded gaps. One intentionally timed interval supports these counts only.
+
+The combined Python harness and collector consumed 0.420 process CPU seconds over 62.310 seconds, peaked at 54,706,176 bytes RSS and grew the SQLite file from 126,976 to 565,248 bytes. The seven-kind collector made 7 initial list and 112 watch attempts across the run. The Job-only baseline made 2 list attempts. These totals cover different scopes and do not compare their per-Job efficiency. Individual observation delays appear in the metrics with their timestamp-resolution caveat. No latency percentile is claimed. The project-labeled namespace, retained control and private evidence were preserved.
+
+This qualifies the paired S1 capture item on the supported host. The other scenario reruns, recovery, baseline comparisons, full fresh-clone infrastructure demo and phase-wide acceptance remain open in [issue #8](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/8).

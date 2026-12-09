@@ -2,7 +2,7 @@
 
 CSLE is a planned local-first container vulnerability lifecycle and deployment enforcement tool. It will correlate immutable image identities with Kubernetes workload history, verify scoped remediation and regression, and export bounded technical evidence.
 
-**Current status: P0 merged; P1 is merged with scan ingestion/SQLite CLI; P2 lifecycle collection is merged. P3 scoped correlation/remediation is merged; P4 Floci/ECR is merged and verified on ARM64; P5 signed release policy and admission merged in PR #14; P6 technical evidence reporting is under review in PR #15; P7 remains planned; the MVP is incomplete.** [HANDOFF.md](HANDOFF.md) is the authoritative specification. Signed security attestations, functional Floci/ECR integration, and PCI DSS 4.0.1 evidence mappings are mandatory MVP gates.
+**Current status: P0 merged; P1 is merged with scan ingestion/SQLite CLI; P2 lifecycle collection is merged. P3 scoped correlation/remediation is merged; P4 Floci/ECR is merged and verified on ARM64; P5 signed release policy and admission merged in PR #14; P6 technical evidence reporting merged in PR #15; P7 evaluation is in progress; the MVP is incomplete.** [HANDOFF.md](HANDOFF.md) is the authoritative specification. Signed security attestations, functional Floci/ECR integration, and PCI DSS 4.0.1 evidence mappings are mandatory MVP gates.
 
 The implementation stays small: one Python CLI/application, one watcher process, SQLite, and external Kind, Trivy, Kyverno, Cosign and Floci services. No distributed pipeline, large UI or real AWS account is required.
 
@@ -30,3 +30,5 @@ The [P5 runbook](docs/p5-runbook.md) covers signed assessments, namespace admiss
 
 
 Run `make controls` to generate the fictional payment workload's JSON and HTML reports in `.local/p6/`. The report covers four CIS, four NIST and three PCI DSS technical procedures. It includes a host PID failure, missing host IPC enforcement evidence and the organizational facts an assessor must review. See the [report guide](docs/p6-runbook.md) and [qualification ledger](docs/p6-ledger.md).
+
+The first [P7 experiment](docs/p7-ledger.md) measured Job capture on Kind. Across one deliberately timed 60-second polling interval, watch history captured all three TTL-deleted Jobs and periodic lists captured zero. Both methods captured the retained control. Run `make p7-capture` against the qualified lab, or replay the [published receipt](docs/results/p7-job-capture.json) offline with `.tools/venv/bin/python scripts/p7_metrics.py docs/results/p7-job-capture.json`.
