@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
+import ipaddress
 import os
 from pathlib import Path
 import re
@@ -237,8 +238,19 @@ def up(run_id, authorized, node_record=None):
         lab.update(status='creating', chart_sha256=spec['sha256'])
         save(lab)
         prepare_node(host, lab, manifest['node_build'], node_record)
-        lab['network_id'] = host.engine('network', 'create', '--label', 'io.csle.p7.run=' + run_id,
-                                        lab['network'])
+        # Docker Desktop's default pools may be exhausted by unrelated labs.
+        existing = json.loads(host.engine('network', 'inspect', *host.networks().values()))
+        used = [ipaddress.ip_network(entry['Subnet']) for net in existing
+                for entry in net['IPAM']['Config'] or [] if entry.get('Subnet')]
+        offset = int(run_id, 16) % 256
+        for index in range(256):
+            subnet = ipaddress.ip_network(f'10.254.{(offset + index) % 256}.0/24')
+            if not any(subnet.overlaps(other) for other in used if other.version == 4):
+                break
+        else:
+            raise ValueError('no unused P7 Docker subnet')
+        lab['network_id'] = host.engine('network', 'create', '--subnet', str(subnet), '--label',
+                                        'io.csle.p7.run=' + run_id, lab['network'])
         save(lab)
         host.run(ROOT / '.tools/bin/kind', 'create', 'cluster', '--name', lab['cluster'],
                  '--kubeconfig', lab['kubeconfig'], '--image', lab['node_tag'],
