@@ -317,6 +317,21 @@ def main():
     assert supply['run_id'] == rid
     profile = json.loads((supply_dir / 'profile.json').read_bytes())
     assert profile['network'] == lab['network'] and profile['registry_url'] == 'http://127.0.0.1:15120'
+    from scripts.p7_lab import Host, read, supply_names, verify_container
+    lab = read(rid)
+    engine = Host(lab)
+    current = engine.containers()
+    _, floci, registry = supply_names(lab)
+    for name in (lab['node'], floci, registry):
+        ident = lab['container_ids'][name]
+        if current.get(name) != ident:
+            raise ValueError('live lab container identity changed')
+        verify_container(engine, lab, name, ident)
+    registry_id = current[registry]
+    endpoint = engine.inspect('container', registry_id)['NetworkSettings']['Networks'][lab['network']]
+    if (endpoint['IPAddress'] != profile['registry_ip'] or profile['registry_container'] != registry
+            or engine.engine('port', registry_id, '5000/tcp') != '127.0.0.1:15120'):
+        raise ValueError('live registry endpoint differs from the lab receipt')
     host = str(ipaddress.IPv4Address(profile['registry_ip'])) + ':5000'
     assert profile['registry_ip'] != '127.0.0.1'
     lock = json.loads((ROOT / 'toolchain.lock.json').read_bytes())['images']
