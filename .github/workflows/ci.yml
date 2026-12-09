@@ -26,6 +26,10 @@ jobs:
           make controls
           cmp docs/results/p6-payments.json .local/p6/payments.json
           cmp docs/results/p6-payments.html .local/p6/payments.html
+      - name: Replay the recorded P7 Job capture
+        run: |
+          .tools/venv/bin/python scripts/p7_metrics.py docs/results/p7-job-capture.json > .local/p7-job-metrics.json
+          cmp docs/results/p7-job-metrics.json .local/p7-job-metrics.json
       - name: Check script syntax
         run: python3 -m compileall -q scripts tests app
       - name: Scan and evaluate the pinned release fixture
