@@ -108,3 +108,7 @@ P5 signed issuance, independent registry verification, hosted release gating, an
 P5 merged at aee6cd2. The P6 implementation builds on that revision in [draft PR #15](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/15), refs #7. The [P6 ledger](p6-ledger.md) records ownership, qualification and remaining gates.
 
 P6 merged in PR #15 at 1bff974 and passed merged-revision checks. The [P7 ledger](p7-ledger.md) records the first bounded evaluation item, its ownership and evidence.
+
+## P7 qualification and roadmap closure
+
+The P7 implementation merged through PRs #16–#20, ending at 6fc936a. All 294 offline tests, both sample exports and the S1–S14 replay passed on the merge commit. A second clean checkout bootstrapped the locked dependencies, built a fresh node, passed all fourteen scenarios and completed scoped teardown. The [P7 ledger](p7-ledger.md) records acceptance conditions and earlier failures. [Independent reproduction](results/p7-fresh-clone.json) includes the revision, measurements, digests and case diagnostics. This completes the P0–P7 MVP roadmap on the supported macOS ARM64 Docker Desktop profile.
