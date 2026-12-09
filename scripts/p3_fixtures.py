@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 import uuid
 
@@ -82,7 +83,15 @@ def prepare_context(recipe, directory, packages=None):
             with path.open('rb') as stream:
                 raw = stream.read(MAX_ASSET_BYTES + 1)
         else:
-            raw = fetch(asset['url'], MAX_ASSET_BYTES)
+            try:
+                raw = fetch(asset['url'], MAX_ASSET_BYTES)
+            except urllib.error.HTTPError as error:
+                if error.code != 404:
+                    raise
+                error.close()
+                # validate_recipe limits this path to the original two Alpine packages.
+                path_on_mirror = asset['url'].removeprefix('https://dl-cdn.alpinelinux.org')
+                raw = fetch('https://mirror.latigo.net' + path_on_mirror, MAX_ASSET_BYTES)
         verify_asset(raw, asset['sha256'])
         if not path.exists():
             path.write_bytes(raw)
