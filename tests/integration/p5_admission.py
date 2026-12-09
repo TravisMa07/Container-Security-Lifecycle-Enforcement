@@ -26,7 +26,7 @@ def now():
 
 
 class Lab:
-    def __init__(self):
+    def __init__(self, *, cluster=None, profile=None):
         self.name = 'csle-p5-' + uuid.uuid4().hex[:10]
         self.run = ROOT / '.local/p5' / self.name
         self.run.mkdir(parents=True, mode=0o700)
@@ -35,7 +35,8 @@ class Lab:
         self.outcomes = {}
         lock = json.loads((ROOT/'toolchain.lock.json').read_bytes())
         self.images = lock['images']
-        self.digest = self.images['p3_patched']['linux_arm64_digest']
+        self.source_path = 'csle-ci/alpine' if cluster else 'csle-p3/patched'
+        self.digest = self.images['ci_release' if cluster else 'p3_patched']['linux_arm64_digest']
         binary = ROOT/'.tools/bin/cosign'
         with binary.open('rb') as stream:
             assert hashlib.file_digest(stream, 'sha256').hexdigest() == lock['profiles']['darwin-arm64']['cosign']['sha256']
@@ -43,14 +44,19 @@ class Lab:
         config = ROOT/'.local/p0/source-clone/.local/p0/kubeconfig'
         if not config.exists():
             config = ROOT/'.local/p0/kubeconfig'
-        self.kubectl = ['kubectl', '--kubeconfig', config, '--context', 'kind-csle-p0-cis']
+        self.kubectl = ['kubectl', '--kubeconfig', cluster['kubeconfig'] if cluster else config,
+                        '--context', cluster['context'] if cluster else 'kind-csle-p0-cis']
         self.docker = local_docker()
-        node = 'csle-p0-cis-control-plane'
+        node = cluster['node'] if cluster else 'csle-p0-cis-control-plane'
         published = self.cmd([*self.docker, 'port', node, '6443/tcp']).stdout.strip()
         server = self.kube('config', 'view', '--minify', '-o', 'jsonpath={.clusters[0].cluster.server}').stdout
         assert published.startswith('127.0.0.1:') and server == 'https://' + published
-        address = self.cmd([*self.docker, 'inspect', 'floci-aws-csle-p0-cis-ecr-registry', '--format',
-                            '{{(index .NetworkSettings.Networks "csle-p0-cis").IPAddress}}']).stdout.strip()
+        registry = profile['registry_container'] if profile else 'floci-aws-csle-p0-cis-ecr-registry'
+        network = cluster['network'] if cluster else 'csle-p0-cis'
+        address = self.cmd([*self.docker, 'inspect', registry, '--format',
+                            '{{(index .NetworkSettings.Networks "' + network + '").IPAddress}}']).stdout.strip()
+        if profile and address != profile['registry_ip']:
+            raise ValueError('registry network identity changed')
         self.node_host = str(ipaddress.IPv4Address(address)) + ':5000'
         content = f'server = "http://{self.node_host}"\n[host."http://{self.node_host}"]\n  capabilities = ["pull", "resolve"]\n'
         self.cmd([*self.docker, 'exec', node, 'sh', '-c', _INSTALL_HOSTS, 'p5',
@@ -66,7 +72,7 @@ class Lab:
                                    capture_output=True, text=True, timeout=120, env=env, cwd=self.run)
         with (self.run/'commands.jsonl').open('a') as log:
             print(json.dumps({'seq': self.index, 'argv': [str(x) for x in args], 'returncode': completed.returncode,
-                              'stderr': completed.stderr[:5000]}), file=log)
+                              'observed_at': now().isoformat(), 'stderr': completed.stderr[:5000]}), file=log)
         if check and completed.returncode:
             raise RuntimeError(f'command {self.index} failed: {completed.stderr[:1600]}')
         return completed
@@ -83,7 +89,7 @@ class Lab:
         path = self.name + '/' + case
         repo = '127.0.0.1:15120/' + path
         base = 'http://127.0.0.1:15120/v2/' + path
-        subject = clone_fixture(base, 'csle-p3/patched', self.digest)
+        subject = clone_fixture(base, self.source_path, self.digest)
         return repo, repo + '@' + self.digest, self.node_host + '/' + path + '@' + self.digest, base, subject
 
     def pod(self, image):

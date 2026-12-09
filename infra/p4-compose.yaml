@@ -19,7 +19,7 @@ services:
       FLOCI_SERVICES_ECR_REGISTRY_CONTAINER_NAME: "${CSLE_PROFILE}-ecr-registry"
       FLOCI_SERVICES_ECR_REGISTRY_BASE_PORT: "${CSLE_REGISTRY_PORT:?missing registry port}"
       FLOCI_SERVICES_ECR_REGISTRY_MAX_PORT: "${CSLE_REGISTRY_PORT}"
-      FLOCI_SERVICES_ECR_DOCKER_NETWORK: csle-p0-cis
+      FLOCI_SERVICES_ECR_DOCKER_NETWORK: "${CSLE_KIND_NETWORK:?missing project network}"
       FLOCI_SERVICES_ECR_DATA_PATH: "${CSLE_DATA}"
       FLOCI_SERVICES_ECR_URI_STYLE: path
     networks:
@@ -27,4 +27,4 @@ services:
 networks:
   kind:
     external: true
-    name: csle-p0-cis
+    name: "${CSLE_KIND_NETWORK:?missing project network}"

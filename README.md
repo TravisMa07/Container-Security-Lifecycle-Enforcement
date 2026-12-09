@@ -1,36 +1,57 @@
 # Container Security Lifecycle & Enforcement
 
-CSLE is a planned local-first container vulnerability lifecycle and deployment enforcement tool. It will correlate immutable image identities with Kubernetes workload history, verify scoped remediation and regression, and export bounded technical evidence.
+CSLE connects a Trivy finding on an immutable container image to the Kubernetes workloads that run or reference it. A Deployment scaled to zero still references its image. A verified replacement can regress if that digest reappears in scope. Each verdict retains the observations, scan and coverage gaps that explain it.
 
-**Current status: P0 merged; P1 is merged with scan ingestion/SQLite CLI; P2 lifecycle collection is merged. P3 scoped correlation/remediation is merged; P4 Floci/ECR is merged and verified on ARM64; P5 signed release policy and admission merged in PR #14; P6 technical evidence reporting merged in PR #15; P7 evaluation is in progress; the MVP is incomplete.** [HANDOFF.md](HANDOFF.md) is the authoritative specification. Signed security attestations, functional Floci/ECR integration, and PCI DSS 4.0.1 evidence mappings are mandatory MVP gates.
+## How it works
 
-The implementation stays small: one Python CLI/application, one watcher process, SQLite, and external Kind, Trivy, Kyverno, Cosign and Floci services. No distributed pipeline, large UI or real AWS account is required.
+```mermaid
+flowchart LR
+    R[Floci ECR and OCI registry] --> T[Digest resolution and Trivy]
+    K[Kind list and watch] --> S[(SQLite evidence)]
+    T --> S
+    S --> L[Scoped lifecycle assessment]
+    S --> E[CIS, NIST and PCI evidence export]
+    T --> P[Fresh release policy evaluation]
+    P --> C[Cosign signed approval]
+    C --> A[Kyverno admission in Kind]
+```
 
-The repository is public. [Implementation issues](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues) track P0–P7. Each implementation item will use a linked PR when work begins; future-phase PRs are not created in advance. See [contributing](CONTRIBUTING.md).
+The Python CLI, collector and assessment engine share one SQLite evidence model. Admission uses independently configured signer trust and verifies the subject, policy, active assessment and freshness. The local registry emulates ECR inventory. Trivy supplies vulnerability evidence. [Architecture](docs/architecture.md) · [Threat model](docs/threat-model.md)
 
-## Start here
+## Try the evidence report
 
-- [Architecture and decisions](docs/architecture.md)
-- [Phased implementation and acceptance plan](docs/roadmap.md)
-- [Development workflow](docs/sdlc.md)
-- [Dependency research and host observations](docs/dependencies.md)
-- [Threat model](docs/threat-model.md)
-- [Qualification ledger](docs/implementation-ledger.md)
-- [Limitations](docs/limitations.md)
+On the supported macOS ARM64 host, install the prerequisites listed in the dependency guide, then run from the checkout:
 
-Run `make bootstrap` for project-local pinned P0 tools, `make test` for offline safety tests, `make check` for document integrity, and `make doctor` for read-only prerequisite discovery. See the [P0 runbook](docs/p0-runbook.md) and [P0 results](docs/p0-ledger.md). P0 source review, contracts, negative cases and a clean-clone Kubernetes1.35.10 qualification passed. [Final evidence](docs/results/p0-final-qualification.json) records the source revision and tested scope; PR#9 is merged. The P1 CLI supports digest-bound scan imports and the pinned local demo scan (96 offline tests and real integration passed); see the [P1 runbook](docs/p1-runbook.md). P2 adds namespaced history/snapshot/gap commands (144 tests and real Kind scenarios passed) and is merged; see the [P2 runbook](docs/p2-runbook.md). P3 adds scoped lifecycle assessment (180 tests and real replacement/regression acceptance passed) on the qualified P3 revision; see the [P3 runbook](docs/p3-runbook.md). P5 product policy is merged. P6 adds a scoped compliance evidence export. P7 owns the full-demo evaluation.
+```sh
+make bootstrap
+make check
+make test
+make controls
+open .local/p6/payments.html
+```
 
-Development host observed: macOS 26.5.1 ARM64, Docker Desktop 4.92.0 / Engine 29.8.0, 15 Docker CPUs and about 7.75 GiB Docker memory. Linux and AMD64 support remain unqualified.
+The fictional payments report covers four CIS checks, four NIST mappings and three PCI DSS 4.0.1 technical procedures. Expand a control to inspect its evidence, provenance and limits. The JSON and HTML exports reproduce at a fixed historical cutoff. [Report guide](docs/p6-runbook.md) · [Sample HTML](docs/results/p6-payments.html) · [Sample JSON](docs/results/p6-payments.json)
 
-Licensed under [Apache-2.0](LICENSE), selected by the owner during P0. External tools, datasets and images retain their own licenses and usage terms.
+![Technical evidence report for the fictional payments workload](docs/results/p6-payments.png)
 
-Reproduce the Floci registry build, scan, workload correlation and direct Cosign attachment with the [P4 commands](docs/p4-design.md). The [qualification ledger](docs/p4-ledger.md) records the supported environment and test results.
+## Run the full demo
 
-The [P5 runbook](docs/p5-runbook.md) covers signed assessments, namespace admission, revocation and recovery. The [qualification ledger](docs/p5-ledger.md) records local, CI and real-cluster results.
+On Docker Desktop for macOS ARM64, the following commands create a dedicated Kind cluster, start Floci, run the scenario suite and remove that run’s containers and network. Each run retains its local receipts under the printed directory. Use an unused run ID. The emulator requires access to the local Docker socket. [Demo runbook](docs/demo-runbook.md)
 
+```sh
+run_id=$(openssl rand -hex 6)
+make demo RUN_ID="$run_id" P7_PRIVILEGE_FLAG=--allow-privileged-local
+make down RUN_ID="$run_id"
+```
 
-Run `make controls` to generate the fictional payment workload's JSON and HTML reports in `.local/p6/`. The report covers four CIS, four NIST and three PCI DSS technical procedures. It includes a host PID failure, missing host IPC enforcement evidence and the organizational facts an assessor must review. See the [report guide](docs/p6-runbook.md) and [qualification ledger](docs/p6-ledger.md).
+## Observed results
 
-The first [P7 experiment](docs/p7-ledger.md) measured Job capture on Kind. Across one deliberately timed 60-second polling interval, watch history captured all three TTL-deleted Jobs and periodic lists captured zero. Both methods captured the retained control. Run `make p7-capture` against the qualified lab, or replay the [published receipt](docs/results/p7-job-capture.json) offline with `.tools/venv/bin/python scripts/p7_metrics.py docs/results/p7-job-capture.json`.
+| Controlled scenario | Result |
+| --- | --- |
+| Three short-lived Jobs completed and disappeared between two scheduled lists | Watch history captured 3/3. Periodic inventory captured 0/3. Both methods captured the retained control. |
+| A Deployment scaled from one running Pod to zero | Both methods classified both checkpoints correctly. The affected finding stayed open at both. |
+| Two inventory scans requested within a 300-second reuse interval | One real execution and one verified cache hit for the same immutable digest, scanner and database. |
 
-The [scale-to-zero experiment](docs/p7-scale-design.md) followed one digest-bound finding through two live checkpoints. Periodic inventory and watch history both showed the image running, then configured with zero running Pods. The finding stayed open at both checkpoints. [Recorded measurements](docs/results/p7-scale-metrics.json)
+These denominators describe the recorded local fixtures. A workload created and deleted during a watch outage can leave unknown history. Linux and AMD64 host provisioning remain unqualified. The supported setup uses macOS ARM64, Docker Desktop, a single Kind node, loopback registry endpoints and local development keys. [P7 evaluation ledger](docs/p7-ledger.md) · [Dependencies](docs/dependencies.md) · [Limitations](docs/limitations.md)
+
+The [roadmap](docs/roadmap.md) tracks implementation and merge status. The [handoff](HANDOFF.md) defines the acceptance gates. See the [development workflow](docs/sdlc.md), [contribution guide](CONTRIBUTING.md) and [Apache-2.0 license](LICENSE).

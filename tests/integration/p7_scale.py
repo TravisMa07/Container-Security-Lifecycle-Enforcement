@@ -78,7 +78,7 @@ def observe(lister, uid):
             'replicaset_uids': sorted(sets), 'resource_versions': versions, 'pods': pods}
 
 
-def run_test(run, namespace, kubeconfig, scan_reference):
+def run_test(run, namespace, kubeconfig, scan_reference, context=CONTEXT):
     digest = parse_image_ref(IMAGE)[2]
     authority, _, selected = parse_image_ref(scan_reference)
     endpoint = endpoint_url('http://' + authority)
@@ -95,9 +95,9 @@ def run_test(run, namespace, kubeconfig, scan_reference):
     if scan['provenance'] != 'executed_local_trivy' or scan['image']['manifest_digest'] != digest or not scan['findings']:
         raise ValueError('requires a new executed scan with an actual finding on the original digest')
     finding = min(scan['findings'], key=lambda row: row['finding_id'])
-    kube, create, ns, version, connection = setup_namespace(run, namespace, kubeconfig)
+    kube, create, ns, version, connection = setup_namespace(run, namespace, kubeconfig, context)
     observer, baseline = KubeAPI(*connection), KubeAPI(*connection)
-    collector = Collector(observer, db, CONTEXT, namespace, reconcile_seconds=180, watch_seconds=2)
+    collector = Collector(observer, db, context, namespace, reconcile_seconds=180, watch_seconds=2)
 
     def truth_list(kind):
         prefix, plural = {
@@ -125,13 +125,13 @@ def run_test(run, namespace, kubeconfig, scan_reference):
 
     def initialized():
         with InventoryStore(db) as store:
-            return all(store.checkpoint(CONTEXT, namespace, kind) for kind in RESOURCES)
+            return all(store.checkpoint(context, namespace, kind) for kind in RESOURCES)
 
     def collected(sample):
         # Wait for source objects to arrive, without evaluating or conditioning on a prediction.
         with InventoryStore(db) as store:
-            current = [row for row in store.current(CONTEXT, namespace) if row['present']]
-            events = store.events(CONTEXT, namespace)
+            current = [row for row in store.current(context, namespace) if row['present']]
+            events = store.events(context, namespace)
         live_pods = {row['uid'] for row in current if row['kind'] == 'Pod'}
         expected = {(sample['deployment_uid'], sample['deployment_rv'])}
         expected.update((p['uid'], p['object_rv']) for p in sample['pods'])
@@ -158,7 +158,7 @@ def run_test(run, namespace, kubeconfig, scan_reference):
                 truth = wait_for(lambda: capture_truth(uid, count), stage + ' Kubernetes truth')
                 periodic = observe(baseline.list, uid)
                 wait_for(lambda: collected(periodic), 'collector ingestion of paired API subject')
-                result = cli('findings', 'assess', finding['finding_id'], '--cluster', CONTEXT,
+                result = cli('findings', 'assess', finding['finding_id'], '--cluster', context,
                              '--namespace', namespace, '--inventory-max-age-seconds', '180')
                 watch = dict(result['state'], assessment_id=result['assessment_id'], image_digest=result['image_digest'])
                 stages.append({'stage': stage, 'truth': truth, 'periodic': periodic, 'watch': watch})
@@ -167,7 +167,7 @@ def run_test(run, namespace, kubeconfig, scan_reference):
             collector.stop.set()
             summary = future.result(timeout=30)
     receipt = {
-        'schema_version': '1', 'cluster': CONTEXT, 'namespace': namespace,
+        'schema_version': '1', 'cluster': context, 'namespace': namespace,
         'namespace_uid': ns['metadata']['uid'], 'deployment_uid': uid, 'image_digest': digest,
         'kubernetes_version': version, 'server_id': observer.server_id, 'scan_id': saved['scan_id'],
         'finding_id': finding['finding_id'], 'validity': finding['validity'], 'stages': stages,
@@ -201,13 +201,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--kubeconfig', type=Path, default=ADMIN)
     parser.add_argument('--scan-reference', help='pinned original image at an existing loopback registry')
+    parser.add_argument('--context', default=CONTEXT)
     args = parser.parse_args()
     namespace = 'csle-p7-scale-' + uuid.uuid4().hex[:12]
     run = ROOT / '.local/p7/scale' / namespace
     run.mkdir(parents=True, mode=0o700)
     print('Private evidence directory:', run, file=sys.stderr, flush=True)
     with (nullcontext(args.scan_reference) if args.scan_reference else original_image_registry()) as reference:
-        run_test(run, namespace, args.kubeconfig, reference)
+        run_test(run, namespace, args.kubeconfig, reference, args.context)
 
 
 if __name__ == '__main__':

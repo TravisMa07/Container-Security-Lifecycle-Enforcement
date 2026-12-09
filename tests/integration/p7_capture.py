@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
+import re
 import resource
 import subprocess
 import sys
@@ -66,8 +67,11 @@ def job(namespace, name, ephemeral):
         'namespace': namespace, 'name': name, 'labels': {'io.csle.scope': 'p7'}}, 'spec': spec}
 
 
-def setup_namespace(run, namespace, config):
-    kubectl = ['kubectl', '--kubeconfig', str(config), '--context', CONTEXT]
+def setup_namespace(run, namespace, config, context=CONTEXT):
+    if context != CONTEXT and not re.fullmatch(r'kind-csle-p7-[a-f0-9]{12}', context):
+        raise ValueError('requires a project P0 or P7 Kind context')
+    node = context.removeprefix('kind-') + '-control-plane'
+    kubectl = ['kubectl', '--kubeconfig', str(config), '--context', context]
 
     def kube(*args, obj=None):
         return subprocess.check_output([*kubectl, *args], text=True, timeout=40,
@@ -77,10 +81,10 @@ def setup_namespace(run, namespace, config):
         return json.loads(kube('create', '-f', '-', '-o', 'json', obj=obj))
 
     cluster = json.loads(kube('config', 'view', '--minify', '--raw', '-o', 'json'))['clusters'][0]
-    published = subprocess.check_output([*local_docker(), 'port', 'csle-p0-cis-control-plane', '6443/tcp'],
+    published = subprocess.check_output([*local_docker(), 'port', node, '6443/tcp'],
                                         text=True, timeout=15).strip()
     server = cluster['cluster']['server']
-    if cluster['name'] != CONTEXT or not published.startswith('127.0.0.1:') or server != 'https://' + published:
+    if cluster['name'] != context or not published.startswith('127.0.0.1:') or server != 'https://' + published:
         raise ValueError('kubeconfig must match the loopback port of the project Kind node')
     version = json.loads(kube('version', '-o', 'json'))['serverVersion']['gitVersion']
     if version != 'v1.35.10':
@@ -102,11 +106,11 @@ def setup_namespace(run, namespace, config):
     return kube, create, namespace_obj, version, connection_args
 
 
-def capture(run, namespace, config):
-    _, create, namespace_obj, version, connection_args = setup_namespace(run, namespace, config)
+def capture(run, namespace, config, context=CONTEXT):
+    _, create, namespace_obj, version, connection_args = setup_namespace(run, namespace, config, context)
     watch, baseline = CountedAPI(*connection_args), CountedAPI(*connection_args)
     db = run / 'evidence.sqlite3'
-    collector = Collector(watch, db, CONTEXT, namespace, reconcile_seconds=180, watch_seconds=4)
+    collector = Collector(watch, db, context, namespace, reconcile_seconds=180, watch_seconds=4)
     truth = []
     polls = []
 
@@ -146,8 +150,8 @@ def capture(run, namespace, config):
             end = now()
             create_burst.result()
             with InventoryStore(db) as store:
-                gaps = store.gaps(CONTEXT, namespace)
-                events = store.events(CONTEXT, namespace)
+                gaps = store.gaps(context, namespace)
+                events = store.events(context, namespace)
         finally:
             collector.stop.set()
             summary = watch_run.result(timeout=25)
@@ -168,7 +172,7 @@ def capture(run, namespace, config):
                     | {'completed': completed})
     receipt = {
         'schema_version': '1', 'namespace': namespace, 'namespace_uid': namespace_obj['metadata']['uid'],
-        'cluster': CONTEXT, 'server_id': watch.server_id, 'kubernetes_version': version,
+        'cluster': context, 'server_id': watch.server_id, 'kubernetes_version': version,
         'image': IMAGE, 'poll_interval_seconds': INTERVAL, 'coverage': {'start': start, 'end': end, 'gap_ids': gap_ids},
         'truth': truth, 'periodic_snapshots': polls, 'watch_events': rows,
         'revision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
@@ -201,12 +205,13 @@ def capture(run, namespace, config):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--kubeconfig', type=Path, default=ADMIN)
+    parser.add_argument('--context', default=CONTEXT)
     args = parser.parse_args()
     namespace = 'csle-p7-' + uuid.uuid4().hex[:12]
     run = ROOT / '.local/p7/capture' / namespace
     run.mkdir(parents=True, mode=0o700)
     print('Private evidence directory:', run, file=sys.stderr, flush=True)
-    capture(run, namespace, args.kubeconfig)
+    capture(run, namespace, args.kubeconfig, args.context)
 
 
 if __name__ == '__main__':
