@@ -68,6 +68,7 @@ def arguments():
     image.add_argument('--registry-url', required=True, help='http://loopback-host:port')
     image.add_argument('--platform', default='linux/arm64')
     image.add_argument('--cache-dir', type=Path)
+    image.add_argument('--reuse-within-seconds', type=int, help='reuse verified inventory evidence for up to 86400 seconds')
     registry = commands.add_parser('registry', help='observe digest-bound Floci ECR metadata and OCI identity')
     registry_ops = registry.add_subparsers(dest='operation', required=True, parser_class=Parser)
     sync = registry_ops.add_parser('sync', help='verify one local repository and digest')
@@ -202,6 +203,10 @@ def main(argv=None):
                 with InventoryStore(args.db) as store:
                     method = store.current if args.operation == 'workloads' else getattr(store, args.operation)
                     result = method(args.cluster, args.namespace)
+        elif args.command == 'scan' and args.operation == 'image' and args.reuse_within_seconds is not None:
+            from app.collectors.runner import cached_inventory_scan
+            result = cached_inventory_scan(args.reference, args.registry_url, args.platform, args.cache_dir,
+                                           args.db, args.reuse_within_seconds)
         elif args.command == 'scan':
             # Complete validation/execution before touching the database.
             if args.operation == 'import':
