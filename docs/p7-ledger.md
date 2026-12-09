@@ -51,3 +51,11 @@ Trivy scanned at 05:42:15 UTC. The selected finding was CVE-2026-95692 in libcry
 For each method and each represented exposure class, support was 1, with one true positive and zero false positives or negatives. The engine produced 0 false closures across 2 assessments, and validity remained under investigation at both points. The periodic method supplied exposure only. These results describe two stable observations of a single finding. They do not measure fleet accuracy.
 
 At this revision all 242 unit and 32 contract tests, document checks and Python compilation passed. Hosted CI replays both public P7 receipts. [PR #17](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/17) contains the S2 item and awaits owner review. S3/S4 replacement and regression, S5 restart and the remaining phase-wide work stay open under issue #8.
+
+### Bounded inventory scan reuse
+
+PR #17 merged at 45b4ebe under owner authorization. Its [merge CI](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/actions/runs/48238982617) passed. S2 is merged. P7 remains open.
+
+The inventory CLI now accepts an optional reuse interval of 1–86400 seconds. It resolves immutable OCI bytes on each request and checks the scanner executable, version, metadata hash, database content hash, database next update, age and stored evidence integrity. Policy evaluation and signing each execute a fresh scan.
+
+The frozen contract at fa547e7 failed because the matcher was missing. At 4871953 the scoped test, all 243 unit and 32 contract tests, and document checks passed. A fresh macOS ARM64 checkout completed `make bootstrap`. Two inventory requests with a 300-second interval used the same new loopback mirror and SQLite database. The first executed Trivy against the original locked Alpine ARM64 manifest. The second reused scan `sha256:4192cf14af76a6c58811e3c75fc6fad287178f2a4ae975b1068631fada80e580`. One of two requested scans avoided scanner execution in this fixture. The pinned scanner database reported an update at 2026-12-09T01:22:29Z. No release decision was requested. Different references, changed database or executable identity, an expired interval, future timestamps and imported evidence fail the independent reuse controls.
