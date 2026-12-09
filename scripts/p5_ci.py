@@ -19,7 +19,7 @@ def main():
     actual = install_verified(archive, ROOT / '.tools/bin/trivy', spec['sha256'], spec['member'])
     if 'sha256:' + actual != spec['executable_sha256']:
         raise ValueError('scanner executable differs from CI pin')
-    digest = lock['images']['demo']['linux_arm64_digest']
+    digest = lock['images']['ci_release']['linux_arm64_digest']
     authority = '127.0.0.1:15120'
     destination = authority + '/csle-ci/alpine'
     subprocess.run(['docker', 'run', '-d', '--name', 'csle-p5-ci', '-p', authority + ':5000',

@@ -78,7 +78,7 @@ def execute_scan(image_ref, registry_url, platform, cache_dir=None):
     binary, version, binary_hash = verified_scanner()
     resolution = resolve(image_ref, registry_url, platform)
     images = json.loads((ROOT / 'toolchain.lock.json').read_text())['images']
-    known = {images[name]['linux_arm64_digest'] for name in ('demo', 'p3_patched') if name in images}
+    known = {images[name]['linux_arm64_digest'] for name in ('demo', 'p3_patched', 'ci_release') if name in images}
     if resolution['manifest_digest'] not in known:
         raise ScannerError('executed scanning is restricted to the qualified pinned demo artifacts; see dependencies.md')
     selected_ref = image_ref.split('@')[0] + '@' + resolution['manifest_digest']

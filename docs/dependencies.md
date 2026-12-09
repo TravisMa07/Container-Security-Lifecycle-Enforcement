@@ -112,3 +112,5 @@ No Python dependency/tool version changed. Trivy binary hash is independently pi
 P4 promotes the existing boto3 1.44.6 SDK and its already locked dependencies to the application environment. The [inventory ledger](p4-ledger.md) describes the qualified Floci API behavior and Docker Desktop ARM64 scope.
 
 P5 adds a scanner-only linux-x86_64 profile to the existing lock. The hosted Ubuntu runner checked the upstream Linux release archive and extracted Trivy executable hashes, then scanned the same reviewed ARM64 fixture under the default policy. Full lab provisioning and local Cosign signing remain qualified on macOS ARM64. [CI and admission results](p5-ledger.md) distinguish these scopes.
+
+The hosted release-gate positive fixture has a separate `images.ci_release` ARM64 pin in the [toolchain lock](../toolchain.lock.json). The original demo and patched image pins identify historical qualification evidence. On December 9 the original demo triggered the blocked-severity policy. The [P6 ledger](p6-ledger.md) records the replacement image, real scan, scanner warning and policy decision.

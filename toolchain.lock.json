@@ -88,6 +88,11 @@
       "recipe_hash": "sha256:3c948778903cb4497493c6f332fe15863d30b37e18efcfe4211ac632aa33eefd",
       "dockerfile_hash": "sha256:4f565a99e28cf83250dd2cabfe932b1314abf3889755b24c59c18b6454992744",
       "qualification": "P3 vetted signed offline package fixture, same manifest in two no-cache builds; no arbitrary-image execution"
+    },
+    "ci_release": {
+      "tag_observed": "alpine:3.25.0",
+      "index_digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc",
+      "linux_arm64_digest": "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306"
     }
   },
   "kyverno_images": {

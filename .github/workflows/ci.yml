@@ -21,6 +21,11 @@ jobs:
         run: .tools/venv/bin/python -m pip install --no-deps --no-build-isolation -e .
       - name: Offline tooling safety and contract tests
         run: make test
+      - name: Reproduce the P6 payment evidence exports
+        run: |
+          make controls
+          cmp docs/results/p6-payments.json .local/p6/payments.json
+          cmp docs/results/p6-payments.html .local/p6/payments.html
       - name: Check script syntax
         run: python3 -m compileall -q scripts tests app
       - name: Scan and evaluate the pinned release fixture
