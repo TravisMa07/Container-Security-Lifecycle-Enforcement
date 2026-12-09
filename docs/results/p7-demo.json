@@ -1,0 +1,427 @@
+{
+  "revision": "2bc396e965ec0ab3dfc51dafa598ca4a20f9afc5",
+  "run_id": "00dec0900003",
+  "input_digests": {
+    "demo": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+    "p3_patched": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+    "ci_release": "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306"
+  },
+  "timings_by_suite": {
+    "supply": {
+      "started_at": "2026-12-09T06:01:17.260160+00:00",
+      "finished_at": "2026-12-09T06:02:32.682871+00:00",
+      "elapsed_seconds": 75.4211837079929
+    },
+    "lifecycle": {
+      "started_at": "2026-12-09T06:02:32.683281+00:00",
+      "finished_at": "2026-12-09T06:03:41.312178+00:00",
+      "elapsed_seconds": 68.62830479099648
+    },
+    "capture": {
+      "started_at": "2026-12-09T06:03:41.312845+00:00",
+      "finished_at": "2026-12-09T06:04:46.219445+00:00",
+      "elapsed_seconds": 64.90659395800321
+    },
+    "scale": {
+      "started_at": "2026-12-09T06:04:46.220427+00:00",
+      "finished_at": "2026-12-09T06:04:54.894139+00:00",
+      "elapsed_seconds": 8.673726374996477
+    },
+    "dossier": {
+      "started_at": "2026-12-09T06:04:54.894512+00:00",
+      "finished_at": "2026-12-09T06:04:55.244837+00:00",
+      "elapsed_seconds": 0.3503352090046974
+    }
+  },
+  "artifact_sha256": {
+    "supply": "d6311969fc71bfc39a9f17cb16b45b67431c0910ff900d895c26f0086850f774",
+    "lifecycle": "f9591f65844eddce564e7ce7b91ca3bea40e809483e986ace28a0d125d4fbdeb",
+    "capture": "cf170e8be9d48eeee9a5512ad0993cb221aa072d74aa687af6a365b55cf2209f",
+    "scale": "2c46f1dd195e356a7b6b9ee8d5b0fc897d50d540a16ff8ac75799d199a6ba46d"
+  },
+  "scenarios": {
+    "S1": {
+      "groups": {
+        "ephemeral": {
+          "periodic_capture_proportion": 0.0,
+          "periodic_captured": 0,
+          "support": 3,
+          "watch_capture_proportion": 1.0,
+          "watch_captured": 3
+        },
+        "retained": {
+          "periodic_capture_proportion": 1.0,
+          "periodic_captured": 1,
+          "support": 1,
+          "watch_capture_proportion": 1.0,
+          "watch_captured": 1
+        }
+      },
+      "first_observation_delays": [
+        {
+          "role": "ephemeral",
+          "watch_delay_seconds": 0.256995,
+          "periodic_delay_seconds": null
+        },
+        {
+          "role": "ephemeral",
+          "watch_delay_seconds": 0.303599,
+          "periodic_delay_seconds": null
+        },
+        {
+          "role": "ephemeral",
+          "watch_delay_seconds": 0.207062,
+          "periodic_delay_seconds": null
+        },
+        {
+          "role": "retained",
+          "watch_delay_seconds": 0.14912,
+          "periodic_delay_seconds": 0.157734
+        }
+      ],
+      "observer_cost": {
+        "collector_http_attempts": {
+          "CronJob/list": 1,
+          "CronJob/watch": 16,
+          "DaemonSet/list": 1,
+          "DaemonSet/watch": 16,
+          "Deployment/list": 1,
+          "Deployment/watch": 16,
+          "Job/list": 1,
+          "Job/watch": 16,
+          "Pod/list": 1,
+          "Pod/watch": 16,
+          "ReplicaSet/list": 1,
+          "ReplicaSet/watch": 16,
+          "StatefulSet/list": 1,
+          "StatefulSet/watch": 16
+        },
+        "elapsed_seconds": 64.15301462500065,
+        "observer_process_scope": "Python harness, collector threads and two baseline list calls, including shutdown",
+        "periodic_http_attempts": {
+          "Job/list": 2
+        },
+        "process_cpu_seconds": 0.461741,
+        "process_peak_rss_bytes": 46006272,
+        "sqlite_final_bytes": 606208,
+        "sqlite_initial_bytes": 126976
+      }
+    },
+    "S2": {
+      "methods": {
+        "periodic": {
+          "classes": {
+            "configured_not_running": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            },
+            "running": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            }
+          },
+          "false_closures": null
+        },
+        "watch": {
+          "classes": {
+            "configured_not_running": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            },
+            "running": {
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1,
+              "tp": 1
+            }
+          },
+          "false_closures": {
+            "count": 0,
+            "support": 2
+          },
+          "validity_changes": 0
+        }
+      },
+      "checkpoints": [
+        {
+          "assessment_id": "sha256:df217fa73ac529b8f1bb88ee89916beec501c4a46e23896f526d833d0649c0dc",
+          "periodic": "running",
+          "stage": "running",
+          "truth": "running",
+          "watch": "running",
+          "watch_remediation": "open",
+          "watch_validity": "under_investigation"
+        },
+        {
+          "assessment_id": "sha256:8319a2e97a346e933c24b0822aa1c248a9c4ba554fb3b78e2ad87b7cfdffdee2",
+          "periodic": "configured_not_running",
+          "stage": "scaled_zero",
+          "truth": "configured_not_running",
+          "watch": "configured_not_running",
+          "watch_remediation": "open",
+          "watch_validity": "under_investigation"
+        }
+      ],
+      "digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29"
+    },
+    "S3": {
+      "stages": [
+        {
+          "assessment_id": "sha256:b84f78d8248a4212af6672a84026bb87f9f42b9c7a9f563e39e2eb6e652f0c98",
+          "exposure": "running",
+          "periodic": "running",
+          "regression_of": null,
+          "remediation": "open",
+          "stage": "initial"
+        },
+        {
+          "assessment_id": "sha256:f71fb2a8ebbed3e76d9754acf634604095fddb57095fae8d4acd37acf7c07154",
+          "exposure": "configured_not_running",
+          "periodic": "configured_not_running",
+          "regression_of": null,
+          "remediation": "open",
+          "stage": "retained"
+        },
+        {
+          "assessment_id": "sha256:3c304f9df554b4039cb8c03b5803b397f8f2fe0876e7c475514e6ec3e2e4bb3c",
+          "exposure": "historical_observed",
+          "periodic": "no_current_reference",
+          "regression_of": null,
+          "remediation": "verified_in_scope",
+          "stage": "replaced"
+        }
+      ],
+      "rollout_metrics_including_S4": {
+        "correct_exposure": 4,
+        "correct_periodic": 4,
+        "correct_remediation": 4,
+        "false_closures": 0,
+        "regression_linked": true,
+        "support": 4
+      },
+      "input_digests": [
+        "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+        "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed"
+      ],
+      "scan_ids": [
+        "sha256:39c4b4c171bb6511c62e72fb81064841fdcf743cb7d67eda8979ebc8a2851bec",
+        "sha256:b47f4ea53c6ae8352085481b47fbecfe176436b5c068d3b83ca39f568a7df248"
+      ],
+      "finding_id": "sha256:1a7585dd29583c96f8614111cdc92482eeb93b59d2a6dba0eeb64ae4b3336452"
+    },
+    "S4": {
+      "stage": {
+        "assessment_id": "sha256:74b65e4e44f1e7a741985f6e1f7d058abe41556eae27a157eb857fce18294204",
+        "exposure": "running",
+        "periodic": "running",
+        "regression_of": "sha256:3c304f9df554b4039cb8c03b5803b397f8f2fe0876e7c475514e6ec3e2e4bb3c",
+        "remediation": "regressed",
+        "stage": "reintroduced"
+      },
+      "linked": true
+    },
+    "S5": {
+      "timings": {
+        "downtime_seconds": 3.36933,
+        "gap_seconds": 7.720104,
+        "recovery_seconds": 0.277463
+      },
+      "times": {
+        "before_create": "2026-12-09T06:03:35.676668Z",
+        "confirmed_gone": "2026-12-09T06:03:39.045951Z",
+        "converged": "2026-12-09T06:03:39.323448Z",
+        "gap_end": "2026-12-09T06:03:39.148556Z",
+        "gap_start": "2026-12-09T06:03:31.428452Z",
+        "restart": "2026-12-09T06:03:39.045985Z",
+        "stopped": "2026-12-09T06:03:35.676655Z"
+      },
+      "gap_id": "gap:69b7ca11aa5244bbb0a418a152ab7754",
+      "observed_uid": "efd0b7a8-5dd2-45b7-a27a-5e7b4afebf7c",
+      "retained_uid": "3d284833-2371-4d61-8864-96c6124ca127",
+      "snapshot_id": "sha256:0dbc365a30ff8317157c420bde3edd1a72c755a0ef3ce3c56f20d772ad6406fb",
+      "unobserved_uid": "ddb9b26c-217d-43e2-bbf2-6fc7f8196f35"
+    },
+    "S6": {
+      "unsigned": {
+        "decision": "deny",
+        "observed_at": "2026-12-09T06:01:57.999110+00:00",
+        "seconds_including_convergence": 1.0854820840031607,
+        "diagnostic": "P5 reject: signature",
+        "response_sha256": "c7f29dff54528301b3e831c48271aa9a2520224e2baf4f0e10da1fa74e16c298"
+      },
+      "wrong-subject": {
+        "decision": "deny",
+        "observed_at": "2026-12-09T06:01:55.993374+00:00",
+        "seconds_including_convergence": 0.11245033401064575,
+        "diagnostic": "P5 reject: image reference",
+        "response_sha256": "4a4af0c9e0de335e7a70a4191c659a8ba8618a375ba337a1e46c44baf02131aa"
+      },
+      "expired": {
+        "decision": "deny",
+        "observed_at": "2026-12-09T06:02:31.753375+00:00",
+        "seconds_including_convergence": 0.5239867920026882,
+        "diagnostic": "P5 reject: expiry",
+        "response_sha256": "6a06961aa89d0f25aa9cbf813c6f2a1377a7d6953c44bd169e6dbc09af7d5c45"
+      }
+    },
+    "S7": {
+      "admission_metrics_all_cases": {
+        "expected_allow": 2,
+        "expected_deny": 5,
+        "false_allow": 0,
+        "false_deny": 0
+      },
+      "valid": {
+        "decision": "allow",
+        "observed_at": "2026-12-09T06:01:53.436355+00:00",
+        "seconds_including_convergence": 0.23372137499973178,
+        "diagnostic": "admitted",
+        "response_sha256": "9b526e816f6bf12efbbe3155192767a92b537510f4837e3cfaa5f99c4b1d00cb"
+      },
+      "revoked": {
+        "decision": "deny",
+        "observed_at": "2026-12-09T06:01:58.942093+00:00",
+        "seconds_including_convergence": 0.6603061250061728,
+        "diagnostic": "P5 reject: approval",
+        "response_sha256": "3aa832ab10282816d1e561939a47728515a9304e7bc92d2fc3469028cbbfd4c8"
+      },
+      "digest": "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306",
+      "runtime_digest": "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306",
+      "signer_identity": "sha256:f192ed18c0190f92b96fdc1f01fcde66b082446a37e1775a6fcbd099f9982255"
+    },
+    "S8": {
+      "privileged": {
+        "decision": "deny",
+        "observed_at": "2026-12-09T06:01:55.332434+00:00",
+        "seconds_including_convergence": 0.10562554199714214,
+        "diagnostic": "P5 reject: privileged",
+        "response_sha256": "ebc8ad370b9ed5b42f02982312c11a343121ec958b72f59a0e7285470fc7abe8"
+      },
+      "hardened-control": {
+        "decision": "allow",
+        "observed_at": "2026-12-09T06:01:55.553511+00:00",
+        "seconds_including_convergence": 0.22090874999412335,
+        "diagnostic": "admitted",
+        "response_sha256": "9b526e816f6bf12efbbe3155192767a92b537510f4837e3cfaa5f99c4b1d00cb"
+      }
+    },
+    "S9": {
+      "digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "scan_id": "sha256:694310ac0860ec749d11a88623b1d31b58b4cc11fa9ab13bfde771b6f8686479",
+      "receipt_id": "sha256:ffbdf35f3fa2796975b64fd31591b6140cfbd116628e1e758832c815552a9a90",
+      "scan_document_hash": "sha256:294dab5be8ede3aeb108a0a795305a0af014069ee92143534e89f556f0100ec5",
+      "db_hash": "sha256:eff2b3060cad82e7d5574d7567c9eb7e7ad84b3071c736a2be91e2b20b71665f",
+      "api_operations": {
+        "DescribeImageScanFindings": "UnsupportedOperation",
+        "ListImages": "works",
+        "StartImageScan": "UnsupportedOperation"
+      },
+      "elapsed_seconds": 28.192460000005667,
+      "absent_digest_error": "local Floci ECR request failed",
+      "runtime_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "config_digest": "sha256:8295fbe0d7c40b4004c25414f96eaa858700ef7d79f95e0427b1ddefccae3178",
+      "pull_event_uid": "cbd3fd81-26eb-41fa-9689-c47cde3e610a"
+    },
+    "S10": {
+      "exports_sha256": {
+        "json": "86f196a937e397d3a1f4d9a6c762f0b2535dd9b07843db2bf8f08cada4993071",
+        "html": "0113ab6ed3753bb83810fb1367fc1c4956d2a16d29051b2dfe9ca1bb9c6f0e6b"
+      },
+      "assessments": {
+        "pass_technical_check": 5,
+        "fail_technical_check": 1,
+        "insufficient_evidence": 2,
+        "not_applicable_with_justification": 1,
+        "requires_review": 2
+      },
+      "as_of": "2026-11-28T03:26:00Z",
+      "image_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "bundle_sha256": "sha256:9851359227f780f4b0b6b74a6e7f602a63cd4b8756799a51bbbfb9f7156d710a"
+    },
+    "S11": {
+      "imports_and_scan_requests": {
+        "attempts": 2,
+        "cached_executions_avoided": 1,
+        "duplicate_insertions_avoided": 1,
+        "findings": 28,
+        "import_scan_id": "sha256:ab5374bb40f64a306e6f0508e03ec5e2d7abdd65ecd96078d4b369998789511a",
+        "inserted": 1,
+        "inventory_scan_requests_for_original": 2,
+        "original_scanner_executions": 1,
+        "scanner_executions_by_import": 0
+      },
+      "workload_replay": {
+        "replay_event_id": "sha256:8d462cdad20372b2786d742582ef83491720d340f2f108e287960c75be35824a",
+        "event_count_before": 12,
+        "event_count_after": 12,
+        "observation_count_before": 12,
+        "observation_count_after": 12
+      }
+    },
+    "S12": {
+      "fresh": "allow",
+      "severity_counts": {},
+      "scan_hash": "sha256:22bba28b7c1660481529e083e1aa72534b67f4b05117cc198a99ac7934873a9c",
+      "scan_id": "sha256:a3cf540812e15e8ae9cef48a757741f4c01750bc314e2fea88883a609ca2eb26",
+      "digest": "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306"
+    },
+    "S13": {
+      "observations": [
+        {
+          "digest": "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306",
+          "finding_count": 0,
+          "observed_at": "2026-12-09T06:02:35.539595Z",
+          "scan_id": "sha256:d4b4d734e47c1cb95691ec22389308dbbf8c60f49c3fd34e9655a97d05be7044",
+          "source_hash": "sha256:e3805380346850d10c9271da781666303d6c09661218c34a8eac1746cce3a29d"
+        },
+        {
+          "digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+          "finding_count": 28,
+          "observed_at": "2026-12-09T06:02:37.369948Z",
+          "scan_id": "sha256:ac7972393796bd43ceb173e27da64272916f7cbc1d2ff6e850c3d4ecba46cd74",
+          "source_hash": "sha256:490e8d52ff5f925c89bc111591b08717d6a16cd099038f7e8ded8039e8f46f37"
+        }
+      ],
+      "approved_digest": "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306",
+      "moved_digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+      "verification_rejection": "Cosign verify failed"
+    },
+    "S14": {
+      "missing_scanner": {
+        "decision": "review_required",
+        "reason_codes": [
+          "SCAN_UNAVAILABLE"
+        ],
+        "evaluated_at": "2026-12-09T06:01:52.627169Z",
+        "evidence_ids": []
+      },
+      "stale_db": {
+        "decision": "review_required",
+        "reason_codes": [
+          "DB_STALE"
+        ],
+        "evaluated_at": "2026-12-09T06:01:52.491081Z",
+        "evidence_ids": [
+          "sha256:1fcb2f027b264d3c6bc338efc8584eb90e97d6f6ac083d5053a0fe3595f095f6",
+          "sha256:766eeb42f2561a9830619ecd1e4f593902f002df1e5cc3fc2ce6525b88667add",
+          "sha256:93976bd434889e1c4e7e9dcf11e0a8058ef827512d47df7823c4940e523c4cd3",
+          "sha256:eff2b3060cad82e7d5574d7567c9eb7e7ad84b3071c736a2be91e2b20b71665f"
+        ]
+      }
+    }
+  }
+}
