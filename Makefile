@@ -67,3 +67,13 @@ p7-capture:
 .PHONY: p7-scale
 p7-scale:
 	.tools/venv/bin/python tests/integration/p7_scale.py
+
+.PHONY: demo down reset-demo
+demo:
+	.tools/venv/bin/python scripts/p7_demo.py $(P7_PRIVILEGE_FLAG) $(if $(RUN_ID),--run-id "$(RUN_ID)") $(if $(NODE_RECORD),--node-record "$(NODE_RECORD)")
+
+down:
+	.tools/venv/bin/python scripts/p7_lab.py down --run-id "$(RUN_ID)"
+
+reset-demo:
+	.tools/venv/bin/python scripts/p7_lab.py reset --run-id "$(RUN_ID)" --new-run-id "$(NEW_RUN_ID)" $(P7_PRIVILEGE_FLAG) $(if $(NODE_RECORD),--node-record "$(NODE_RECORD)")
