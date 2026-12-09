@@ -40,3 +40,9 @@ Each row requires an identified input digest, scenario setup, independent expect
 | S14 | Scanner outage or stale vulnerability database blocks a release decision. A fresh qualified scan serves as the positive control. |
 
 P7 also owes exposure precision/recall with support, remediation/regression and false closure counts, admission false allow/deny counts, recovery and gap durations, CPU/memory/API load, storage and duplicate scan avoidance. The fresh-clone run, verified cleanup, readable demo runbook, sample reports/screenshots and platform limits remain gates under §17. A paired capture result alone does not establish any of those outcomes.
+
+## Run and replay the first experiment
+
+On the supported local Kind 1.35.10 profile, run `make p7-capture` from the checkout with its qualified project kubeconfig. A separate checkout can run `.tools/venv/bin/python tests/integration/p7_capture.py --kubeconfig PATH` with the explicit kubeconfig for the existing project cluster. Use the pinned Python environment from `make bootstrap` or the hash-locked development dependencies. The run creates a private evidence directory under `.local/p7/capture/`. Preserve the bundle for replay and keep credentials, SQLite and private logs outside Git.
+
+Use `.tools/venv/bin/python scripts/p7_metrics.py RECEIPT.json` to calculate the counts from a saved receipt without contacting Kubernetes. This item measures UID capture and the first observation delay. Job creation timestamps reflect API server clock precision, including whole-second rounding. Client observation times include transport and collection overhead.

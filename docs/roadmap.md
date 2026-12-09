@@ -38,7 +38,7 @@ Full scenarios, fields and definition of done remain in HANDOFF.md; this plan do
 | P4 | [#5](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/5) | `phase/p4-floci-ecr` | [Merged #13](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/13) |
 | P5 | [#6](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/6) | `phase/p5-attestation-policy` | [PR #14](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/14) |
 | P6 | [#7](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/7) | `phase/p6-compliance-evidence` | [PR #15](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/15) |
-| P7 | [#8](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/8) | `phase/p7-evaluation` | Not created; open per implementation item when work starts |
+| P7 | [#8](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/8) | `phase/p7-evaluation` | [First item, PR #16](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/16) |
 
 P0–P6 are merged. P7 remains open in issue #8.
 

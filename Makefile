@@ -59,3 +59,7 @@ policy-test:
 .PHONY: controls
 controls:
 	.tools/venv/bin/python scripts/p6_controls.py
+
+.PHONY: p7-capture
+p7-capture:
+	.tools/venv/bin/python tests/integration/p7_capture.py
