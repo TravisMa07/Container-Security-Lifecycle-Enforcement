@@ -100,10 +100,17 @@ def run_test(run, namespace, kubeconfig, scan_reference):
     collector = Collector(observer, db, CONTEXT, namespace, reconcile_seconds=180, watch_seconds=2)
 
     def truth_list(kind):
-        response = json.loads(kube('-n', namespace, 'get', kind, '-o', 'json'))
-        if response['metadata'].get('continue'):
-            raise ValueError('incomplete truth list')
-        return response['items'], response['metadata']['resourceVersion']
+        prefix, plural = {
+            'Deployment': ('/apis/apps/v1', 'deployments'),
+            'ReplicaSet': ('/apis/apps/v1', 'replicasets'),
+            'Pod': ('/api/v1', 'pods'),
+        }[kind]
+        path = f'{prefix}/namespaces/{namespace}/{plural}?limit=500'
+        response = json.loads(kube('get', '--raw', path))
+        metadata = response['metadata']
+        if metadata.get('continue') or not metadata.get('resourceVersion'):
+            raise ValueError('truth requires a complete versioned API list')
+        return response['items'], metadata['resourceVersion']
 
     def capture_truth(uid, count):
         sample = observe(truth_list, uid)
