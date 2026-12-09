@@ -66,7 +66,7 @@ def job(namespace, name, ephemeral):
         'namespace': namespace, 'name': name, 'labels': {'io.csle.scope': 'p7'}}, 'spec': spec}
 
 
-def capture(run, namespace, config):
+def setup_namespace(run, namespace, config):
     kubectl = ['kubectl', '--kubeconfig', str(config), '--context', CONTEXT]
 
     def kube(*args, obj=None):
@@ -99,6 +99,11 @@ def capture(run, namespace, config):
     token_path.touch(mode=0o600)
     token_path.write_text(kube('-n', namespace, 'create', 'token', 'csle-observer', '--duration=20m').strip())
     connection_args = (server, ca, token_path, namespace)
+    return kube, create, namespace_obj, version, connection_args
+
+
+def capture(run, namespace, config):
+    _, create, namespace_obj, version, connection_args = setup_namespace(run, namespace, config)
     watch, baseline = CountedAPI(*connection_args), CountedAPI(*connection_args)
     db = run / 'evidence.sqlite3'
     collector = Collector(watch, db, CONTEXT, namespace, reconcile_seconds=180, watch_seconds=4)
