@@ -106,3 +106,5 @@ PR #13 merged at f81309a and its full local acceptance ran successfully on that 
 P5 signed issuance, independent registry verification, hosted release gating, and actual Kind admission were qualified on PR #14. See the [closure record](results/p5-admission-qualification.json) for the clean source, fixed artifact and 29 real scenarios, including protected namespace outages and expiry. Technical acceptance is complete on the branch. P6 remains the next roadmap item.
 
 P5 merged at aee6cd2. The P6 implementation builds on that revision in [draft PR #15](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/15), refs #7. The [P6 ledger](p6-ledger.md) records ownership, qualification and remaining gates.
+
+P6 merged in PR #15 at 1bff974 and passed merged-revision checks. The [P7 ledger](p7-ledger.md) records the first bounded evaluation item, its ownership and evidence.

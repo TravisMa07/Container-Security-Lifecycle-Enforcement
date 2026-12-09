@@ -2,7 +2,7 @@
 
 CSLE is a planned local-first container vulnerability lifecycle and deployment enforcement tool. It will correlate immutable image identities with Kubernetes workload history, verify scoped remediation and regression, and export bounded technical evidence.
 
-**Current status: P0 merged; P1 is merged with scan ingestion/SQLite CLI; P2 lifecycle collection is merged. P3 scoped correlation/remediation is merged; P4 Floci/ECR is merged and verified on ARM64; P5 signed release policy and admission merged in PR #14; P6 technical evidence reporting is under review in PR #15; P7 remains planned; the MVP is incomplete.** [HANDOFF.md](HANDOFF.md) is the authoritative specification. Signed security attestations, functional Floci/ECR integration, and PCI DSS 4.0.1 evidence mappings are mandatory MVP gates.
+**Current status: P0 merged; P1 is merged with scan ingestion/SQLite CLI; P2 lifecycle collection is merged. P3 scoped correlation/remediation is merged; P4 Floci/ECR is merged and verified on ARM64; P5 signed release policy and admission merged in PR #14; P6 technical evidence reporting merged in PR #15; P7 evaluation is in progress; the MVP is incomplete.** [HANDOFF.md](HANDOFF.md) is the authoritative specification. Signed security attestations, functional Floci/ECR integration, and PCI DSS 4.0.1 evidence mappings are mandatory MVP gates.
 
 The implementation stays small: one Python CLI/application, one watcher process, SQLite, and external Kind, Trivy, Kyverno, Cosign and Floci services. No distributed pipeline, large UI or real AWS account is required.
 
