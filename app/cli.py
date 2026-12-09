@@ -27,6 +27,13 @@ def arguments():
     parser = Parser(prog='csle', description=__doc__)
     parser.add_argument('--db', default='.local/csle.sqlite3', help='local SQLite evidence path')
     commands = parser.add_subparsers(dest='command', required=True, parser_class=Parser)
+    compliance = commands.add_parser('compliance', help='report scoped technical evidence')
+    report = compliance.add_subparsers(dest='operation', required=True, parser_class=Parser).add_parser(
+        'report', help='assess a frozen evidence bundle at an explicit UTC cutoff')
+    report.add_argument('--db', default=argparse.SUPPRESS, help='local SQLite evidence path')
+    report.add_argument('--bundle', type=Path, required=True)
+    report.add_argument('--as-of', required=True, help='UTC assessment time ending in Z')
+    report.add_argument('--format', choices=('json', 'html'), default='json')
     database = commands.add_parser('db', help='initialize/validate migrations')
     database.add_subparsers(dest='operation', required=True, parser_class=Parser).add_parser('init')
     policy = commands.add_parser('policy', help='evaluate a versioned release policy')
@@ -123,7 +130,13 @@ def main(argv=None):
     try:
         args = arguments().parse_args(argv)
         exit_code = 0
-        if args.command == 'policy':
+        if args.command == 'compliance':
+            from app.compliance_report import build_report, render_html
+            result = build_report(args.db, args.bundle, args.as_of)
+            if args.format == 'html':
+                print(render_html(result))
+                return 0
+        elif args.command == 'policy':
             from app.release_gate import evaluate_image
             result = evaluate_image(args.reference, args.policy, args.db)
             if result['decision'] != 'allow':

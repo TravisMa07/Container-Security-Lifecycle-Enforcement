@@ -1,0 +1,159 @@
+{
+  "schema_version": "1",
+  "demo_label": "Fictional payment workload",
+  "asset_scope": "csle-p5-64af6c4d13",
+  "image_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+  "kubernetes_version": "1.35.10",
+  "records": [
+    {
+      "evidence_id": "p5:qualified-predicate",
+      "kind": "scan",
+      "observed_at": "2026-11-28T03:24:45.265743Z",
+      "asset_scope": "csle-p5-64af6c4d13",
+      "image_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "provenance": "recorded_qualification",
+      "payload": {
+        "assessment_id": "3654bb93-64d2-4211-a179-fe6fbe6a9eba",
+        "decision": "allow",
+        "evidence_ids": [
+          "sha256:735516d13534fab72efcb1fc5ae70a5ce055c55acb902720b13aae4c0d8ff1bd",
+          "sha256:a67d92459561cfe60b2853efbea90b2012d1b359100ec42d601350955c432c50",
+          "sha256:d5be36ec1b3d183a6a7148468c2ddc0e5becd61031da21478e391366b8aee960",
+          "sha256:e6817bbf026d0ef338053c6731434ce2d67523a9d5d752303a323406bde63b3a"
+        ],
+        "expires_at": "2026-11-28T03:34:45.950941Z",
+        "issued_at": "2026-11-28T03:24:45.950941Z",
+        "policy_hash": "sha256:705f2343e630f1ccf460ab25c5522972585abffb43f11d23f96eeffa6700a7a8",
+        "policy_id": "csle-local-release",
+        "policy_version": "1",
+        "predicate_type": "https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/attestations/security-assessment/v1",
+        "reason_codes": [
+          "POLICY_SATISFIED"
+        ],
+        "scan_result_hash": "sha256:e6817bbf026d0ef338053c6731434ce2d67523a9d5d752303a323406bde63b3a",
+        "scan_timestamp": "2026-11-28T03:24:45.265743Z",
+        "scanner_db_updated_at": "2026-11-28T01:04:49.651015Z",
+        "scanner_version": "0.76.2",
+        "schema_version": "1",
+        "signer_identity": "sha256:43069b5e238b0a0df7aecc76711c23de1d8740ad9586f8a831730d4320fca219",
+        "subject_image_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+        "timestamp": "2026-11-28T03:24:45.950941Z"
+      },
+      "sha256": "sha256:3f3893bb818d7b1341782c9bbaa09cb0a9c4c32a15bdf09ed2ee831a5062d052"
+    },
+    {
+      "evidence_id": "p5:admission-cases",
+      "kind": "admission",
+      "observed_at": "2026-11-28T03:24:47.684923Z",
+      "asset_scope": "csle-p5-64af6c4d13",
+      "image_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "provenance": "recorded_qualification",
+      "payload": {
+        "privileged-signed": {
+          "exit_code": 1,
+          "observed_at": "2026-11-28T03:24:47.376945+00:00",
+          "observed_result": "denied",
+          "response_sha256": "91775d718e2da22f964576ca3682f746178bd21f15d16a3ea0dad31442abfa25"
+        },
+        "signed-host-network": {
+          "exit_code": 1,
+          "observed_at": "2026-11-28T03:24:47.422824+00:00",
+          "observed_result": "denied",
+          "response_sha256": "6984dcc6d6521573b0e0aeafb799157a379338b3e76d56ba703a317d1f07cafd"
+        },
+        "valid-dry-run": {
+          "exit_code": 0,
+          "observed_at": "2026-11-28T03:24:47.684923+00:00",
+          "observed_result": "admitted",
+          "response_sha256": "cb7fe294d5d4c6a6016b39aa9f1024e34c8ed67100c299c6a8a0b523a1acc1ae"
+        }
+      },
+      "sha256": "sha256:7e29fe93c8062ac615f8ae7dff561cff4eed27d780e6fe8fd4e28156cd3bf7ef"
+    },
+    {
+      "evidence_id": "demo:payment-pod",
+      "kind": "pod",
+      "observed_at": "2026-11-28T03:25:58Z",
+      "asset_scope": "csle-p5-64af6c4d13",
+      "image_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "provenance": "synthetic_demo",
+      "payload": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "fictional-payments",
+          "uid": "d07c2c85-759c-4ce0-866e-913c8e17b8b4",
+          "namespace": "csle-p5-64af6c4d13"
+        },
+        "spec": {
+          "hostPID": true,
+          "hostIPC": false,
+          "hostNetwork": false,
+          "containers": [
+            {
+              "name": "payments",
+              "image": "172.26.0.10:5000/000000000000/us-east-1/csle-p4/demo@sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+              "securityContext": {
+                "privileged": false
+              }
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "init-payments",
+              "image": "172.26.0.10:5000/000000000000/us-east-1/csle-p4/demo@sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+              "securityContext": {
+                "privileged": false
+              }
+            }
+          ],
+          "ephemeralContainers": []
+        }
+      },
+      "sha256": "sha256:71d388b886709d61b8c8eeb0dd64fc92e570023cb9f6425e49c4b9f80a9253f2"
+    },
+    {
+      "evidence_id": "demo:payment-coverage",
+      "kind": "coverage",
+      "observed_at": "2026-11-28T03:25:58Z",
+      "asset_scope": "csle-p5-64af6c4d13",
+      "image_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "provenance": "synthetic_demo",
+      "payload": {
+        "coverage_gap_ids": [],
+        "unknown_identities": [],
+        "container_groups": [
+          "containers",
+          "initContainers",
+          "ephemeralContainers"
+        ],
+        "exceptions": [],
+        "policy_id": "csle-local-release",
+        "policy_version": "1",
+        "restricted_fields": [
+          "privileged",
+          "hostPID",
+          "hostIPC",
+          "hostNetwork"
+        ],
+        "policy_hash": "sha256:705f2343e630f1ccf460ab25c5522972585abffb43f11d23f96eeffa6700a7a8"
+      },
+      "sha256": "sha256:da0fa9e7da9f167f6cf469adbeba87a6d2dc6bae33dd7c0ef6ec46cfd31c8944"
+    },
+    {
+      "evidence_id": "demo:replacement-scope",
+      "kind": "scope_review",
+      "observed_at": "2026-11-28T03:25:58Z",
+      "asset_scope": "csle-p5-64af6c4d13",
+      "image_digest": "sha256:06fc10cde2cc1bf9a4860b7cc68aa844a72cd0af4fec6ef9e7da10842e3375ed",
+      "provenance": "synthetic_demo",
+      "payload": {
+        "control_id": "SI-2",
+        "applicable": false,
+        "justification": "The fictional assessment covers an initial release. No remediation case or predecessor digest was selected for the replacement procedure in this window.",
+        "reviewer": "Fictional payments reviewer"
+      },
+      "sha256": "sha256:c6e41e313328af19c4f24365972a296e38e85d7e0fb7eaf19c3152e07e340dbb"
+    }
+  ]
+}

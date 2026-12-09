@@ -65,3 +65,13 @@ DEFAULT_MIGRATIONS += (
           for operation in ('UPDATE', 'DELETE')),
     ),
 )
+
+# P6 archives frozen report inputs separately from collector-owned observations.
+DEFAULT_MIGRATIONS += (
+    (
+        'CREATE TABLE compliance_evidence (sha256 TEXT PRIMARY KEY, document TEXT NOT NULL)',
+        *(f"CREATE TRIGGER compliance_evidence_no_{operation.lower()} BEFORE {operation} ON compliance_evidence "
+          "BEGIN SELECT RAISE(ABORT, 'report evidence is append-only'); END"
+          for operation in ('UPDATE', 'DELETE')),
+    ),
+)
