@@ -169,7 +169,16 @@ def verify_container(host, lab, name, ident):
     c = host.inspect('container', ident)
     labels = c['Config']['Labels'] or {}
     networks = c['NetworkSettings']['Networks']
-    if (c['Name'] != '/' + name or c['Id'] != ident or set(networks) != {lab['network']}
+    expected_networks = {lab['network']}
+    if name == registry and 'bridge' in networks:
+        # Floci creates Distribution on Docker's default bridge before connecting the lab network.
+        bridge = host.inspect('network', 'bridge')
+        if (bridge['Name'] != 'bridge' or bridge['Driver'] != 'bridge'
+                or bridge['Options'].get('com.docker.network.bridge.default_bridge') != 'true'
+                or networks['bridge']['NetworkID'] != bridge['Id']):
+            raise ValueError('unexpected Distribution bridge attachment')
+        expected_networks.add('bridge')
+    if (c['Name'] != '/' + name or c['Id'] != ident or set(networks) != expected_networks
             or networks[lab['network']]['NetworkID'] != lab['network_id']):
         raise ValueError('container ownership or network mismatch')
     if name == lab['node']:
