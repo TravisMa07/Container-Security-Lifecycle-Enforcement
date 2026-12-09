@@ -43,3 +43,13 @@ make reset-demo RUN_ID="$run_id" NEW_RUN_ID="$next_id" P7_PRIVILEGE_FLAG=--allow
 make demo RUN_ID="$next_id" P7_PRIVILEGE_FLAG=--allow-privileged-local
 make down RUN_ID="$next_id"
 ```
+
+## Replay a published run
+
+From a bootstrapped checkout, run:
+
+```sh
+.tools/venv/bin/python scripts/p7_verify_demo.py docs/results/p7-demo.json
+```
+
+The verifier checks all fourteen scenario entries against the locked fixture identities, expected outcomes, supports and timings. The live run collects Kubernetes observations, scans images and verifies signatures. The public summary retains hashes of the private receipts. [Qualification ledger](p7-ledger.md)

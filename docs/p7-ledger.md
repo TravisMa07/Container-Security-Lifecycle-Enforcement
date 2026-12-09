@@ -90,3 +90,23 @@ On the replacement lab, revision 2bc396e ran all fourteen scenarios on Kind v1.3
 | S10, S13 | Independent SQLite stores produced identical JSON and HTML reports for eleven scoped mappings. Retargeting a registry tag produced a different scan and failed verification under the prior approval. |
 
 The S1 Python process used 0.462 CPU seconds in 64.153 elapsed seconds and peaked at 46,006,272 bytes RSS. SQLite grew from 126,976 to 606,208 bytes. The collector attempted 119 requests across seven resource kinds. Periodic Job inventory made two list requests. These costs include harness overhead and describe a single local workload. The scenario runner, offline verifier and pinned fixtures passed 259 unit and 35 contract tests. Independent one-command fresh-clone reproduction is tracked separately.
+
+### Merged scenario-suite verification
+
+The owner authorized P7 merges after passing acceptance gates. [PR #20](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/20) merged at 6fc936aacb9a2ca0b7c8f1032a16ed2131ff9b62. On that merge revision all 259 unit and 35 contract tests, document checks and public-summary replay passed. Both payment report exports matched the checked-in bytes. [Hosted CI on merged main](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/actions/runs/48241345762) passed the pinned scanner and release gate as well.
+
+### Independent fresh-clone reproduction and phase acceptance
+
+On December 9, 2026 a separate clean clone at 71be5e92197fc2dc3e392591218358fd1beda0f3 bootstrapped dependencies and ran the documented commands below. Its application, runner, build, infrastructure and test sources match merge 6fc936a. The checkout used fresh project directories, a newly built node from the locked upstream inputs, a new private subnet, an empty APK cache, a fresh Trivy database and a new development signing identity. Docker Desktop's shared image and build caches were available. The patched fixture build explicitly disabled Docker build cache.
+
+```sh
+make bootstrap
+make demo RUN_ID=00dec0900004 P7_PRIVILEGE_FLAG=--allow-privileged-local
+make down RUN_ID=00dec0900004
+```
+
+The [second public receipt](results/p7-fresh-clone.json) passed S1–S14 and offline replay. It records all five suite timings, hashes, input digests, raw denominators and measured observer costs. Four rollout classifications were correct with zero false closures. All seven stabilized admission decisions matched, and the signed runtime digest matched the release fixture. The observer missed one workload during a measured 4.146-second outage and converged 0.302 seconds after restart. The recorded conservative gap spanned 8.298 seconds. The control dossier reproduced the eleven technical assessments in both formats. The two experiments have separate scan, workload and signer identities.
+
+The run returned exit 0, followed by exit 0 from verified teardown at 06:13:05 UTC. Earlier in the same qualification, reset replaced the run-owned lab with a distinct node UID and the repeated teardown of the removed lab succeeded. Private receipts and databases remained available. Secrets and private evidence stayed outside Git.
+
+The P7 implementation and integrated suite merged in PR #20. The owner authorized P7 merges conditional on passing gates. This closure record satisfies the remaining supported-host reproduction and cleanup gates. P0–P7 technical acceptance is complete for the documented local profile. The [limitations](limitations.md) describe the scanner allowlist, observation scope, emulator, demo signing and platform boundaries.
