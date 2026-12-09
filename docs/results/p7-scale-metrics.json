@@ -1,0 +1,78 @@
+{
+  "canonical_receipt_sha256": "sha256:e124638719d858fb1f2437640ab19502b155599ef14e16ada697af40c485929d",
+  "checkpoints": [
+    {
+      "assessment_id": "sha256:afddeabe54389c1ab9d76036ae9a23940b9bfd94bc1e099ab7fe7d2b1216934e",
+      "periodic": "running",
+      "stage": "running",
+      "truth": "running",
+      "watch": "running",
+      "watch_remediation": "open",
+      "watch_validity": "under_investigation"
+    },
+    {
+      "assessment_id": "sha256:0be006b1d1d5b0754a784df3031b7a5d1189900fc28cec0951358a4fc0c47f9a",
+      "periodic": "configured_not_running",
+      "stage": "scaled_zero",
+      "truth": "configured_not_running",
+      "watch": "configured_not_running",
+      "watch_remediation": "open",
+      "watch_validity": "under_investigation"
+    }
+  ],
+  "cluster": "kind-csle-p0-cis",
+  "finding_id": "sha256:0bb449af65b12796ca6bad4cb92d343dee2ac05c663fedbbc51def730dcdfeb9",
+  "image_digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+  "limits": "One digest-bound finding, one Deployment and two deliberately stable checkpoints. The periodic observer classifies exposure only.",
+  "methods": {
+    "periodic": {
+      "classes": {
+        "configured_not_running": {
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "running": {
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        }
+      },
+      "false_closures": null
+    },
+    "watch": {
+      "classes": {
+        "configured_not_running": {
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        },
+        "running": {
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1,
+          "tp": 1
+        }
+      },
+      "false_closures": {
+        "count": 0,
+        "support": 2
+      },
+      "validity_changes": 0
+    }
+  },
+  "namespace": "csle-p7-scale-e30c4a52c5ee",
+  "original_validity": "under_investigation",
+  "schema_version": "1"
+}

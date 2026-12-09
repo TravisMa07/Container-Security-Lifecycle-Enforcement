@@ -30,6 +30,10 @@ jobs:
         run: |
           .tools/venv/bin/python scripts/p7_metrics.py docs/results/p7-job-capture.json > .local/p7-job-metrics.json
           cmp docs/results/p7-job-metrics.json .local/p7-job-metrics.json
+      - name: Replay the P7 scale-to-zero exposure measurements
+        run: |
+          .tools/venv/bin/python scripts/p7_scale_metrics.py docs/results/p7-scale-zero.json > .local/p7-scale-metrics.json
+          cmp docs/results/p7-scale-metrics.json .local/p7-scale-metrics.json
       - name: Check script syntax
         run: python3 -m compileall -q scripts tests app
       - name: Scan and evaluate the pinned release fixture
