@@ -34,6 +34,16 @@ The fictional payments report covers four CIS checks, four NIST mappings and thr
 
 ![Technical evidence report for the fictional payments workload](docs/results/p6-payments.png)
 
+## Run the full demo
+
+On Docker Desktop for macOS ARM64, the following commands create a dedicated Kind cluster, start Floci, run the scenario suite and remove that run’s containers and network. Each run retains its local receipts under the printed directory. Use an unused run ID. The emulator requires access to the local Docker socket. [Demo runbook](docs/demo-runbook.md)
+
+```sh
+run_id=$(openssl rand -hex 6)
+make demo RUN_ID="$run_id" P7_PRIVILEGE_FLAG=--allow-privileged-local
+make down RUN_ID="$run_id"
+```
+
 ## Observed results
 
 | Controlled scenario | Result |

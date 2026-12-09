@@ -16,7 +16,9 @@ All phases collectively define MVP. No phase is complete merely because code or 
 
 ## Current bounded work
 
-P3 merged in PR #12 at `a16d4cb`. P4 passed its fresh Compose/build/push/clean-pull, scan, Kind lifecycle and direct attachment gates in [PR #13](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/13). P4 merged at f81309a. P5 signing and admission passed the technical acceptance gates on PR #14. P5 merged at aee6cd2. P6 merged in PR #15 at 1bff974 and passed merged-revision verification. The paired Job capture experiment merged in PR #16 at 11cca3b. P7 now evaluates exposure before and after [scale-to-zero](p7-scale-design.md) in [PR #17](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/17).
+P3 merged in PR #12 at `a16d4cb`. P4 passed its fresh Compose/build/push/clean-pull, scan, Kind lifecycle and direct attachment gates in [PR #13](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/13). P4 merged at f81309a. P5 signing and admission passed the technical acceptance gates on PR #14. P5 merged at aee6cd2. P6 merged in PR #15 at 1bff974 and passed merged-revision verification. The paired Job capture experiment merged in PR #16 at 11cca3b. P7 merged the [scale-to-zero experiment](p7-scale-design.md) in [PR #17](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/17).
+
+Inventory scan reuse merged in [PR #18](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/18). The fresh-clone demo, remaining scenarios and scoped cleanup are in qualification.
 
 ## Test matrix
 
