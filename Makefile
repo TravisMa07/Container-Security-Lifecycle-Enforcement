@@ -63,3 +63,7 @@ controls:
 .PHONY: p7-capture
 p7-capture:
 	.tools/venv/bin/python tests/integration/p7_capture.py
+
+.PHONY: p7-scale
+p7-scale:
+	.tools/venv/bin/python tests/integration/p7_scale.py

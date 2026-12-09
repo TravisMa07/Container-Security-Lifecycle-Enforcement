@@ -1,0 +1,246 @@
+{
+  "cluster": "kind-csle-p0-cis",
+  "deployment_uid": "58273699-7c7a-4339-9eec-90d4b7c2023b",
+  "finding": {
+    "installed_version": "3.5.9-r0",
+    "package_name": "libssl3",
+    "vuln_id": "CVE-2026-107494"
+  },
+  "finding_id": "sha256:0bb449af65b12796ca6bad4cb92d343dee2ac05c663fedbbc51def730dcdfeb9",
+  "image_digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+  "kubernetes_version": "v1.35.10",
+  "namespace": "csle-p7-scale-e30c4a52c5ee",
+  "namespace_uid": "7b20175c-58ba-4afb-9e61-90f20d7fa16f",
+  "revision": "fd5da0925a3ef0b8911c5840de3a9aad155b4c21",
+  "scan": {
+    "db_content_hash": "sha256:eff2b3060cad82e7d5574d7567c9eb7e7ad84b3071c736a2be91e2b20b71665f",
+    "db_document_hash": "sha256:45e8dec93af03fbb876c431e09e2f782eec2596ecd5a7b3fbe5d097340a689ec",
+    "executable_hash": "sha256:7a15c426f963473a485a4f315e21f8e2c881269d500bf0de35da13a4421fa108",
+    "provenance": "executed_local_trivy",
+    "scan_timestamp": "2026-12-09T05:42:15.470243Z",
+    "scanner_db_updated_at": "2026-12-09T01:22:29.458653Z",
+    "scanner_version": "0.76.2",
+    "source_document_hash": "sha256:c692eb8eb02eecd5b58e6c0d82bd07801fad234d070ab7d2882f9b871409565a"
+  },
+  "scan_id": "sha256:063830354308fb708e86983d2fb67a9b8ce1acfb56ac407ed3df0c375e12ed79",
+  "schema_version": "1",
+  "server_id": "sha256:6c72f9838b639293ddf58f4b64e895ee3e067d9dc8a9e0edda00225c6910a1e0",
+  "stages": [
+    {
+      "periodic": {
+        "complete": true,
+        "deployment_rv": "260746",
+        "deployment_uid": "58273699-7c7a-4339-9eec-90d4b7c2023b",
+        "desired_image": "docker.io/library/alpine@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+        "generation": 1,
+        "observed_at": "2026-12-09T05:42:18.868260Z",
+        "observed_generation": 1,
+        "pods": [
+          {
+            "object_rv": "260744",
+            "owner_uid": "db1bd4ca-5eb9-4460-9cbd-ae6023b77871",
+            "phase": "Running",
+            "ready": true,
+            "running": true,
+            "runtime_image_id": "172.26.0.2:4566/000000000000/us-east-1/csle-p0/demo@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+            "uid": "b0c1e672-212d-496f-9193-f41fd20c62d5"
+          }
+        ],
+        "ready_replicas": 1,
+        "replicas": 1,
+        "replicaset_uids": [
+          "db1bd4ca-5eb9-4460-9cbd-ae6023b77871"
+        ],
+        "resource_versions": {
+          "Deployment": "260752",
+          "Pod": "260752",
+          "ReplicaSet": "260752"
+        }
+      },
+      "stage": "running",
+      "truth": {
+        "complete": true,
+        "deployment_rv": "260746",
+        "deployment_uid": "58273699-7c7a-4339-9eec-90d4b7c2023b",
+        "desired_image": "docker.io/library/alpine@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+        "generation": 1,
+        "observed_at": "2026-12-09T05:42:18.854784Z",
+        "observed_generation": 1,
+        "pod_uids": [
+          "b0c1e672-212d-496f-9193-f41fd20c62d5"
+        ],
+        "pods": [
+          {
+            "object_rv": "260744",
+            "owner_uid": "db1bd4ca-5eb9-4460-9cbd-ae6023b77871",
+            "phase": "Running",
+            "ready": true,
+            "running": true,
+            "runtime_image_id": "172.26.0.2:4566/000000000000/us-east-1/csle-p0/demo@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+            "uid": "b0c1e672-212d-496f-9193-f41fd20c62d5"
+          }
+        ],
+        "ready_replicas": 1,
+        "replicas": 1,
+        "replicaset_uids": [
+          "db1bd4ca-5eb9-4460-9cbd-ae6023b77871"
+        ],
+        "resource_versions": {
+          "Deployment": "260752",
+          "Pod": "260752",
+          "ReplicaSet": "260752"
+        },
+        "runtime_image_ids": [
+          "172.26.0.2:4566/000000000000/us-east-1/csle-p0/demo@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29"
+        ]
+      },
+      "watch": {
+        "assessment_at": "2026-12-09T05:42:18.962424Z",
+        "assessment_id": "sha256:afddeabe54389c1ab9d76036ae9a23940b9bfd94bc1e099ab7fe7d2b1216934e",
+        "confidence": "bounded",
+        "coverage_gap_ids": [],
+        "evidence_ids": [
+          "sha256:04d0262f26fb9ccff35cf3c77ec46414dc7321f639cabc4cfb455dbd06167523",
+          "sha256:063830354308fb708e86983d2fb67a9b8ce1acfb56ac407ed3df0c375e12ed79",
+          "sha256:096259a09d7bb6d313da15e59390f1683ead0f2ee84dbe14885ef6c5d9580d8e",
+          "sha256:21621b4a89c371b80ba552d1befb01790ef22db43839cae77d055db01ef863f2",
+          "sha256:376dc0854efefbd2e48a1ee392e768808462b8bb9026c19f15d1b689db6e4518",
+          "sha256:4c3f26616f36b889401768746b1846134bdb1cba4789c3fa63cf723032b0313e",
+          "sha256:55f09c53f4f7296d6dd96cb4ac9c697fce9b0427ae2a6045a68790558653c76c",
+          "sha256:6f43a3bfa039047ab35ddb69a2f3973408242d8792c9fc82c05ac0f320191051",
+          "sha256:72676fe486f756f39c7115004da553893836e57805c6acfd3e00849cd0acedff",
+          "sha256:a4185b5d13e728025ff0fe469366d363ef4d392145363c1b103c880846315c51",
+          "sha256:a84cf9bf3fa513acd793b46f6d54c6c6105bcf58d525cf205425c2dd7cb745fb",
+          "sha256:a87a7a8cd64f1c494cda24fee42eef8e0df90ea1bd52bf6f4c765c66b0243a9c",
+          "sha256:ae4807e6504ad9b8fe6a21f327d1eb744f6ba03cb12bb4fd9b53409754a056c2",
+          "sha256:af094cde064b44eef50ac7e7e6ff4ae1b1984125e35bbea9787eca0f774c9718",
+          "sha256:b15ec443f32a97d494237d5d36fea5be9f94187794ec9a80f3405726cd9d3a00",
+          "sha256:b4d9c5e64533dba2bc4633901505f5dab7b5200680ebbe90c7cd1b488ac5336c",
+          "sha256:b91e900085513ae2d83ff6cc75b03ccb99a7dac1b0eed0e8bc90b71b7f26d43a",
+          "sha256:bc76e3af33e83b4e2e1a7375cac26f02983ee17599cafad118b0a171f9971c41",
+          "sha256:c692eb8eb02eecd5b58e6c0d82bd07801fad234d070ab7d2882f9b871409565a",
+          "sha256:d8f46b056df8b9ba5e18d1f200bc77ce22d20a32d021b68cf97b067609c06e21",
+          "sha256:e834ffb26e68d465f176f15d36dff252bd2270b90c7bdc8708aa831149a1b75f",
+          "sha256:ef35f49d50616153c63cbf1926821034a1433e9b2f317a9fe7fbb931a5f24dd1"
+        ],
+        "exposure": "running",
+        "finding_id": "sha256:0bb449af65b12796ca6bad4cb92d343dee2ac05c663fedbbc51def730dcdfeb9",
+        "image_digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+        "inventory_scope": "cluster/kind-csle-p0-cis/namespaces/csle-p7-scale-e30c4a52c5ee",
+        "reason_codes": [
+          "DESIRED_REFERENCE_PRESENT",
+          "HISTORICAL_OBSERVATION_PRESENT",
+          "REMAINING_REFERENCES",
+          "RUNNING_REFERENCE_PRESENT"
+        ],
+        "recommendation": "remediate_remaining_references",
+        "remediation": "open",
+        "schema_version": "1",
+        "validity": "under_investigation"
+      }
+    },
+    {
+      "periodic": {
+        "complete": true,
+        "deployment_rv": "260781",
+        "deployment_uid": "58273699-7c7a-4339-9eec-90d4b7c2023b",
+        "desired_image": "docker.io/library/alpine@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+        "generation": 2,
+        "observed_at": "2026-12-09T05:42:23.810933Z",
+        "observed_generation": 2,
+        "pods": [],
+        "ready_replicas": 0,
+        "replicas": 0,
+        "replicaset_uids": [
+          "db1bd4ca-5eb9-4460-9cbd-ae6023b77871"
+        ],
+        "resource_versions": {
+          "Deployment": "260783",
+          "Pod": "260783",
+          "ReplicaSet": "260783"
+        }
+      },
+      "stage": "scaled_zero",
+      "truth": {
+        "complete": true,
+        "deployment_rv": "260781",
+        "deployment_uid": "58273699-7c7a-4339-9eec-90d4b7c2023b",
+        "desired_image": "docker.io/library/alpine@sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+        "generation": 2,
+        "observed_at": "2026-12-09T05:42:23.798953Z",
+        "observed_generation": 2,
+        "pod_uids": [],
+        "pods": [],
+        "ready_replicas": 0,
+        "replicas": 0,
+        "replicaset_uids": [
+          "db1bd4ca-5eb9-4460-9cbd-ae6023b77871"
+        ],
+        "resource_versions": {
+          "Deployment": "260781",
+          "Pod": "260783",
+          "ReplicaSet": "260783"
+        },
+        "runtime_image_ids": []
+      },
+      "watch": {
+        "assessment_at": "2026-12-09T05:42:23.913462Z",
+        "assessment_id": "sha256:0be006b1d1d5b0754a784df3031b7a5d1189900fc28cec0951358a4fc0c47f9a",
+        "confidence": "bounded",
+        "coverage_gap_ids": [],
+        "evidence_ids": [
+          "sha256:04d0262f26fb9ccff35cf3c77ec46414dc7321f639cabc4cfb455dbd06167523",
+          "sha256:063830354308fb708e86983d2fb67a9b8ce1acfb56ac407ed3df0c375e12ed79",
+          "sha256:096259a09d7bb6d313da15e59390f1683ead0f2ee84dbe14885ef6c5d9580d8e",
+          "sha256:21621b4a89c371b80ba552d1befb01790ef22db43839cae77d055db01ef863f2",
+          "sha256:3185b19538541785b95fdda0f51e687ae89fbb2f5e2217a25c1fe8d56bee9b6b",
+          "sha256:33ec94536310517ed7ea5db9811eb07cca05f669256e582446879ec5c1e8d2ba",
+          "sha256:36067c5d5f0ad84c179821f1fa9fe5f41082e62b95ef51387975339c20bf9deb",
+          "sha256:376dc0854efefbd2e48a1ee392e768808462b8bb9026c19f15d1b689db6e4518",
+          "sha256:3f14a1db1228b8695512d7af245de64e042f0a924fc1c461506281bbafa7b46b",
+          "sha256:46c6c0765da349c46a24fd6dfb7cea5edbba304e5df35f961a53a03cf3cf0db0",
+          "sha256:4c3f26616f36b889401768746b1846134bdb1cba4789c3fa63cf723032b0313e",
+          "sha256:5547d7f4cd18f21e67184687e548b4416500c5d9e8ec8eeed2c08b6b4c010bc0",
+          "sha256:55f09c53f4f7296d6dd96cb4ac9c697fce9b0427ae2a6045a68790558653c76c",
+          "sha256:642e8f8c660e9497e31c3ea836c4b59612e9951cd04030a77e163d78baac2db5",
+          "sha256:683a366c9048b7dd964aea3de7611c20dd5a134bea10b28e19dc7907df483ac2",
+          "sha256:6f43a3bfa039047ab35ddb69a2f3973408242d8792c9fc82c05ac0f320191051",
+          "sha256:72676fe486f756f39c7115004da553893836e57805c6acfd3e00849cd0acedff",
+          "sha256:79a936f6c23e97135ff75ca7e3332e35d7fba99547ee8d54c5d52a42a81488ba",
+          "sha256:a237e20b08d9a7069d0206e3f927c3c146b6bde996dc9d4e13d0dec734c151d3",
+          "sha256:a4185b5d13e728025ff0fe469366d363ef4d392145363c1b103c880846315c51",
+          "sha256:a84cf9bf3fa513acd793b46f6d54c6c6105bcf58d525cf205425c2dd7cb745fb",
+          "sha256:a87a7a8cd64f1c494cda24fee42eef8e0df90ea1bd52bf6f4c765c66b0243a9c",
+          "sha256:ae4807e6504ad9b8fe6a21f327d1eb744f6ba03cb12bb4fd9b53409754a056c2",
+          "sha256:af094cde064b44eef50ac7e7e6ff4ae1b1984125e35bbea9787eca0f774c9718",
+          "sha256:b15ec443f32a97d494237d5d36fea5be9f94187794ec9a80f3405726cd9d3a00",
+          "sha256:b4d9c5e64533dba2bc4633901505f5dab7b5200680ebbe90c7cd1b488ac5336c",
+          "sha256:b88b64f09768baea440c5ed6f63755a05b93aabdd98cfc16cbfafdc458b456dd",
+          "sha256:b91e900085513ae2d83ff6cc75b03ccb99a7dac1b0eed0e8bc90b71b7f26d43a",
+          "sha256:bc76e3af33e83b4e2e1a7375cac26f02983ee17599cafad118b0a171f9971c41",
+          "sha256:bff8180afbb0742f7512153342260afce58f378fd43b1af228bc5baaefb72d7d",
+          "sha256:c692eb8eb02eecd5b58e6c0d82bd07801fad234d070ab7d2882f9b871409565a",
+          "sha256:c7520ac0f4f1a8b492e8de65516adfad3cc23e14feb13769823ab781e4e9b42d",
+          "sha256:d8f46b056df8b9ba5e18d1f200bc77ce22d20a32d021b68cf97b067609c06e21",
+          "sha256:e834ffb26e68d465f176f15d36dff252bd2270b90c7bdc8708aa831149a1b75f",
+          "sha256:ef35f49d50616153c63cbf1926821034a1433e9b2f317a9fe7fbb931a5f24dd1"
+        ],
+        "exposure": "configured_not_running",
+        "finding_id": "sha256:0bb449af65b12796ca6bad4cb92d343dee2ac05c663fedbbc51def730dcdfeb9",
+        "image_digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+        "inventory_scope": "cluster/kind-csle-p0-cis/namespaces/csle-p7-scale-e30c4a52c5ee",
+        "reason_codes": [
+          "DESIRED_REFERENCE_PRESENT",
+          "HISTORICAL_OBSERVATION_PRESENT",
+          "REMAINING_REFERENCES"
+        ],
+        "recommendation": "remediate_remaining_references",
+        "remediation": "open",
+        "schema_version": "1",
+        "validity": "under_investigation"
+      }
+    }
+  ],
+  "tracked_changes": false,
+  "validity": "under_investigation"
+}

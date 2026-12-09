@@ -24,3 +24,30 @@ The two complete Job lists started 60.001 seconds apart. The watcher retained 22
 The combined Python harness and collector consumed 0.420 process CPU seconds over 62.310 seconds, peaked at 54,706,176 bytes RSS and grew the SQLite file from 126,976 to 565,248 bytes. The seven-kind collector made 7 initial list and 112 watch attempts across the run. The Job-only baseline made 2 list attempts. These totals cover different scopes and do not compare their per-Job efficiency. Individual observation delays appear in the metrics with their timestamp-resolution caveat. No latency percentile is claimed. The project-labeled namespace, retained control and private evidence were preserved.
 
 This qualifies the paired S1 capture item on the supported host. The other scenario reruns, recovery, baseline comparisons, full fresh-clone infrastructure demo and phase-wide acceptance remain open in [issue #8](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/issues/8).
+
+## S2 scale-to-zero evaluation
+
+The owner authorized PR #16 to merge. Its merge revision 11cca3bb41f54ced29a8b4ebda69dd4a9073cb27 passed 238 unit and 29 contract tests and document checks. Running the Job capture scorer against the published receipt reproduced the checked-in metrics byte-for-byte. [Hosted CI on the merge](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/actions/runs/48237404614) also passed. This closes the first P7 item.
+
+The second item uses that merge as its base. The expectations author owns the independent scale-to-zero design and contracts, the runner author owns the real Kubernetes experiment, and the scorer author owns comparison and negative validation. The integration owner owns the digest-preserving loopback mirror, CI and serial live qualification. P7 remains open under issue #8.
+
+Expectation freeze fb94290 precedes scorer, runner and fixture mirror implementation. The focused contract case `-k live_and_still` failed on the initial Pod-only comparator. Its scaled-zero periodic result had zero true positives and one false negative for configured exposure, where the controlled desired reference requires one true positive. The test kept support at one. The command was `.tools/venv/bin/python -m unittest discover -s tests/contract -p test_p7_scale.py -k live_and_still -v`; private output is in `.local/p7/scale-zero-red.log`.
+
+The first live attempt at ce59b2e failed before scanning or creating Kubernetes workloads. Docker Desktop could not push to an ephemeral loopback port. Repeating the mirror alone reproduced the refusal even after the host received a successful registry response. The same immutable image pushed and resolved on the project's qualified loopback port 15120 after a Distribution readiness check. The default runner now uses that port and fails on a collision. The explicit scan-reference option can reuse an operator-selected loopback mirror. No security policy or scoring expectation changed.
+
+At 11ae626 the real assessments and both exposure classifications passed. Receipt inspection found empty truth-list resource versions in kubectl's formatted list output, although the object versions and independent periodic list versions were present. The final run reads the namespaced API list directly and requires a nonempty resource version and complete membership for each truth list.
+
+### S2 qualification
+
+On December 9 the clean application revision fd5da0925a3ef0b8911c5840de3a9aad155b4c21 passed the live experiment on the existing Kind 1.35.10 lab on macOS ARM64. The dedicated checkout used CPython 3.12.16, a fresh hash-locked environment, and a hash-verified Trivy 0.76.2 executable. The command was `.tools/venv/bin/python tests/integration/p7_scale.py --kubeconfig PATH`. It started a new loopback mirror, scanned the original pinned ARM64 manifest, created a new namespace and Deployment, and scaled that UID alone to zero. The mirror and run-owned tag were removed. The scaled-down Deployment and private evidence were retained.
+
+Trivy scanned at 05:42:15 UTC. The selected finding was CVE-2026-95692 in libcrypto3 3.5.9-r0. The [receipt](results/p7-scale-zero.json) includes the manifest, scanner and DB hashes, true and periodic list resource versions, runtime identities, scope, assessment IDs and timestamps. The [offline metrics](results/p7-scale-metrics.json) reproduced byte-for-byte. The receipt file SHA-256 is `8a0699e083152ffa43b69f9bd0d2c56325cde67c2c9468a778c8d4d1aaa73e7d`.
+
+| Independent Kubernetes truth | Periodic inventory | Watch assessment | Finding remediation |
+| --- | --- | --- | --- |
+| One ready, running container at the selected digest | running | running | open |
+| Zero Pods, same Deployment UID and desired digest | configured_not_running | configured_not_running | open |
+
+For each method and each represented exposure class, support was 1, with one true positive and zero false positives or negatives. The engine produced 0 false closures across 2 assessments, and validity remained under investigation at both points. The periodic method supplied exposure only. These results describe two stable observations of a single finding. They do not measure fleet accuracy.
+
+At this revision all 242 unit and 32 contract tests, document checks and Python compilation passed. Hosted CI replays both public P7 receipts. [PR #17](https://github.com/TravisMa07/Container-Security-Lifecycle-Enforcement/pull/17) contains the S2 item and awaits owner review. S3/S4 replacement and regression, S5 restart and the remaining phase-wide work stay open under issue #8.
